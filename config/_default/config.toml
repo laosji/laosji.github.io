@@ -65,21 +65,6 @@ favicon = "https://passport.moomoo.com/favicon1.ico"
 link = "https://j.moomoo.com/017wOA"
 
 [[params.categoryCards]]
-name = "富途牛牛"
-favicon = "https://static.futunn.com/futuhk_common/images/favicon.ico"
-link = "https://t.me/laosjigifts"
-
-[[params.categoryCards]]
-name = "老虎证券"
-favicon = "https://www.itiger.com/favicon.ico"
-link = "https://tigr.link/7gIFaD"
-
-[[params.categoryCards]]
-name = "长桥证券"
-favicon = "https://pub.lbkrs.com/files/202107/35tULHe3n4Pp4EtA/logo.png"
-link = "https://app.longbridgehk.com/ac/oa?account_channel=lb&channel=HB100034&invite-code=48T09P"
-
-[[params.categoryCards]]
 name = "盈立证券新加坡"
 favicon = "https://www.usmartglobal.com/favicon.ico"
 link = "https://m.usmartsg.com/promo/overseas/sg-register.html?langType=1&HCode=nyaljb&HBox=1#/marketing-register"
@@ -93,11 +78,6 @@ link = "https://tinyurl.com/2tc6y9jr?channel=HB100034&invite-code=48T09P"
 name = "IBKR盈透证券"
 favicon = "https://www.interactivebrokers.com/images/2015/template/home-screen-icon-192x192.png"
 link = "https://www.interactivebrokers.com/referral/chao135"
-
-[[params.categoryCards]]
-name = "美国第一证券"
-favicon = "https://www.firstrade.com/favicon-32x32.png"
-link = "https://affiliate.firstrade.com/affiliate/idevaffiliate.php?id=1679"
 
 [[params.categoryCards]]
 name = "嘉信理财Charles SCHWAB"
@@ -134,10 +114,6 @@ name = "ZA BANK"
 favicon = "https://cdn.za.group/if/za-group-portal-web/assets/images/share-logo.png"
 link = "https://mp.weixin.qq.com/s/Sp03PeHj-tF3lSAhx-fGAw"
 
-[[params.categoryCards]]
-name = "华侨银行OCBC"
-favicon = "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/favicon/favicon-32x32.png"
-link = "https://mp.weixin.qq.com/s/YgT5PNiV0gKHHjtkAjUvQQ"
 
 [[params.categoryCards]]
 name = "瑞士杜高贝斯银行"

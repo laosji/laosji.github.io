@@ -1,7 +1,35 @@
+[featuredOverrides.ifast-igm]
+exclude = true
+
+[featuredOverrides.eastwestbank]
+title = "华美银行远程开户，如何申请第一张美国银行卡？"
+label = "海外银行"
+
+[featuredOverrides.travelingmailbox-1583]
+title = "如何用 Traveling Mailbox 注册美国私人地址？"
+label = "美国地址"
+
 [sidebar]
 compact = false
 emoji = "🍥"
 subtitle = "无国境生活方式攻略分享，港美股账户开户福利、离岸银行账户开立，移民、全球资产配置."
+
+[sidebar.couponOverrides.niuniu-07]
+title = "贝塔国际证券 · 12 月新客礼"
+welcome = "港美股免佣，卡券最高 3,400 港元"
+details = "好友净入金满 1 万港元并保持 30 天"
+amount = "每位好友达标，邀请人获 400 港元"
+link = "https://betaints.activity.wbrks.com/pages/beta/13278/index.html?app_id=beta&org_id=1&channel=BETA2610&account_channel=hk_beta&invite-code=TQPHCUVC&utm_source=beta_app_share"
+
+[sidebar.couponOverrides.binpay]
+partner = "iFAST"
+title = "iFAST Global Bank · 奕丰环球银行"
+amount = "查看开户邀请"
+
+[sidebar.couponOverrides.osl2506]
+partner = "Wise"
+title = "Wise · 多币种账户与跨境汇款"
+amount = "查看注册邀请"
 
 [sidebar.avatar]
 enabled = true

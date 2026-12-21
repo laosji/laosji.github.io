@@ -2,7 +2,7 @@
 title: "澳门蚂蚁银行新春福利：0门槛开户，最高送iPhone 17 Pro"
 description: "澳门第一大数字银行蚂蚁银行新春大促，线上0门槛开户，首次入金3000HKD送2股阿里巴巴股票，入金100W送iPhone 17 Pro"
 date: 2026-02-04T12:00:00Z
-thumbnail: "https://raw.githubusercontent.com/laosji/img/main/img/antbank-macao.png"
+thumbnail: "https://raw.githubusercontent.com/laosji/img/main/img/20251229113913.png"
 link: "https://render.alipay.com/p/c/180020570000149153/index.html?invite-code=LPA8T25Q"
 code: "LPA8T25Q"
 amount: "最高送 iPhone 17 Pro"

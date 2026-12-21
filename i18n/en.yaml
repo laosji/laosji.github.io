@@ -1,0 +1,20 @@
+widget:
+  archives:
+    title:
+      other: 文章归档
+    more:
+      other: 更多年份
+  tagCloud:
+    title:
+      other: 热门标签
+  categoriesCloud:
+    title:
+      other: 内容分类
+article:
+  tableOfContents:
+    other: 文章目录
+search:
+  title:
+    other: 搜索
+  placeholder:
+    other: 搜索文章…
