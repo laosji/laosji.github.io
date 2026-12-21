@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+  <title id="title">尼日利亚Claude Pro只要88元</title>
+  <desc id="desc">白底封面，标题为尼日利亚 Claude Pro 只要 88 元，带抽象支付图标和尼日利亚国旗。</desc>
+  <defs>
+    <linearGradient id="petalWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb400"/>
+      <stop offset="100%" stop-color="#ef5a00"/>
+    </linearGradient>
+    <linearGradient id="petalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd84c"/>
+      <stop offset="100%" stop-color="#ffbf00"/>
+    </linearGradient>
+    <linearGradient id="flagPole" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9aa8ad"/>
+      <stop offset="100%" stop-color="#738188"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1536" height="1024" fill="#f7f7f5"/>
+
+  <g fill="#151515" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="700">
+    <text x="770" y="360" font-size="96" text-anchor="middle">尼日利亚Claude Pro</text>
+    <text x="790" y="530" font-size="92" text-anchor="middle">只要</text>
+    <text x="1025" y="535" font-size="170" fill="#ffb100" text-anchor="middle">88</text>
+    <text x="1175" y="535" font-size="92" text-anchor="middle">元</text>
+  </g>
+
+  <g transform="translate(300 560)" filter="url(#softShadow)">
+    <path d="M140 0 241 58c20 12 33 34 33 58v117c0 24-13 46-33 58L140 349c-20 12-45 12-65 0L-26 291c-20-12-33-34-33-58V116c0-24 13-46 33-58L75 0c20-12 45-12 65 0Z" fill="#1f1f21"/>
+    <ellipse cx="88" cy="153" rx="48" ry="80" transform="rotate(-38 88 153)" fill="url(#petalWarm)"/>
+    <ellipse cx="148" cy="111" rx="42" ry="68" transform="rotate(20 148 111)" fill="url(#petalGold)"/>
+    <path d="M153 255c53-18 90-77 84-135-40-11-86-1-113 30-30 34-36 79-18 121 11-3 25-8 47-16Z" fill="#ffffff"/>
+  </g>
+
+  <g transform="translate(615 620)" filter="url(#softShadow)">
+    <rect x="22" y="-4" width="10" height="220" rx="5" fill="url(#flagPole)"/>
+    <circle cx="27" cy="-8" r="9" fill="#c7d1d6"/>
+    <path d="M46 16c62 0 91 18 136 18v118c-45 0-74-18-136-18Z" fill="#1f7d47"/>
+    <path d="M182 34c27 0 55 6 94 18v118c-39-12-67-18-94-18Z" fill="#ffffff"/>
+    <path d="M276 52c27 0 56 10 95 26v118c-39-16-68-26-95-26Z" fill="#1f7d47"/>
+    <path d="M182 34c-3 49 5 99 20 149-10 0-19-1-28-1-14-43-22-93-20-148 9 0 18 0 28 0Z" fill="#dce3e7"/>
+    <ellipse cx="239" cy="177" rx="62" ry="18" fill="#0b4d2d" opacity="0.2"/>
+  </g>
+</svg>

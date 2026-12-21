@@ -11,7 +11,7 @@ tags:
     - App Store
     - BitgetWallet
     - UR卡
-image:
+image: cover.svg
 math:
 license:
 hidden: false
