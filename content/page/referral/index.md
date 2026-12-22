@@ -1,6 +1,6 @@
 ---
 title: "云开户福利"
-description: "最全的券商、银行、加密货币交易所开户优惠汇总"
+description: "比较港美股券商与银行开户优惠，查看入金门槛、奖励条件、邀请码和活动截止日期。"
 slug: "referral"
 layout: "referral"   # 关键：指定使用我们接下来要创建的 referral 布局
 menu:

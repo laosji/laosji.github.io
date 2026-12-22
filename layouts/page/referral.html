@@ -1,278 +1,499 @@
-{{ define "main" }}
-<main class="main layout__content">
-    <div class="article-list--compact">
-        <article class="article-card">
-            
-            <style>
-                /* --- 全局容器 --- */
-                .referral-wrapper {
-                    width: 100%;
-                    color: var(--body-text-color, #333);
-                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-                    line-height: 1.5;
-                    padding: 0 20px 40px 20px; 
-                    box-sizing: border-box;
-                }
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://www.laosji.net/referral/">
+<meta name="description" content="比较港美股券商与银行开户优惠，查看入金门槛、奖励条件、邀请码和活动截止日期。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="港美股券商与银行开户优惠及邀请码｜laosji">
+<meta property="og:description" content="比较港美股券商与银行开户优惠，查看入金门槛、奖励条件、邀请码和活动截止日期。">
+<meta property="og:url" content="https://www.laosji.net/referral/">
+<meta property="og:image" content="https://www.laosji.net/referral/laosji.jpeg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="港美股券商与银行开户优惠及邀请码｜laosji">
+<meta name="twitter:description" content="比较港美股券商与银行开户优惠，查看入金门槛、奖励条件、邀请码和活动截止日期。">
+<meta name="twitter:image" content="https://www.laosji.net/referral/laosji.jpeg">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "itemListElement": [
+  {
+   "position": 1,
+   "name": "澳门蚂蚁银行",
+   "url": "https://www.laosji.net/referral/#ant-bank",
+   "@type": "ListItem"
+  },
+  {
+   "position": 2,
+   "name": "贝塔国际证券",
+   "url": "https://www.laosji.net/referral/#beta",
+   "@type": "ListItem"
+  },
+  {
+   "position": 3,
+   "name": "腾达证券 GigaMoney",
+   "url": "https://www.laosji.net/referral/#gigamoney",
+   "@type": "ListItem"
+  },
+  {
+   "position": 4,
+   "name": "老虎证券",
+   "url": "https://www.laosji.net/referral/#tiger",
+   "@type": "ListItem"
+  },
+  {
+   "position": 5,
+   "name": "盈透证券",
+   "url": "https://www.laosji.net/referral/#ibkr",
+   "@type": "ListItem"
+  },
+  {
+   "position": 6,
+   "name": "SoFi",
+   "url": "https://www.laosji.net/referral/#sofi",
+   "@type": "ListItem"
+  },
+  {
+   "position": 7,
+   "name": "Fidelity 富达基金",
+   "url": "https://www.laosji.net/referral/#fidelity",
+   "@type": "ListItem"
+  },
+  {
+   "position": 8,
+   "name": "Revolut",
+   "url": "https://www.laosji.net/referral/#revolut",
+   "@type": "ListItem"
+  },
+  {
+   "position": 9,
+   "name": "Moomoo SG",
+   "url": "https://www.laosji.net/referral/#moomoo-sg",
+   "@type": "ListItem"
+  },
+  {
+   "position": 10,
+   "name": "FSMOne",
+   "url": "https://www.laosji.net/referral/#fsmone",
+   "@type": "ListItem"
+  },
+  {
+   "position": 11,
+   "name": "盈立证券（香港）",
+   "url": "https://www.laosji.net/referral/#usmart-hk",
+   "@type": "ListItem"
+  },
+  {
+   "position": 12,
+   "name": "致富证券",
+   "url": "https://www.laosji.net/referral/#chief",
+   "@type": "ListItem"
+  },
+  {
+   "position": 13,
+   "name": "卓锐证券",
+   "url": "https://www.laosji.net/referral/#zhuorui",
+   "@type": "ListItem"
+  },
+  {
+   "position": 14,
+   "name": "嘉信理财（Charles Schwab）",
+   "url": "https://www.laosji.net/referral/#schwab",
+   "@type": "ListItem"
+  },
+  {
+   "position": 15,
+   "name": "Mystonks (麦通)",
+   "url": "https://www.laosji.net/referral/#mystonks",
+   "@type": "ListItem"
+  },
+  {
+   "position": 16,
+   "name": "Freetrade",
+   "url": "https://www.laosji.net/referral/#freetrade",
+   "@type": "ListItem"
+  },
+  {
+   "position": 17,
+   "name": "NinjaTrader",
+   "url": "https://www.laosji.net/referral/#ninjatrader",
+   "@type": "ListItem"
+  },
+  {
+   "position": 18,
+   "name": "iFAST环球市场",
+   "url": "https://www.laosji.net/referral/#ifast-sg",
+   "@type": "ListItem"
+  },
+  {
+   "position": 19,
+   "name": "uSMART盈立证券（新加坡）",
+   "url": "https://www.laosji.net/referral/#usmart-sg",
+   "@type": "ListItem"
+  },
+  {
+   "position": 20,
+   "name": "ZA Bank",
+   "url": "https://www.laosji.net/referral/#za-bank",
+   "@type": "ListItem"
+  },
+  {
+   "position": 21,
+   "name": "iFastGB",
+   "url": "https://www.laosji.net/referral/#ifast-gb",
+   "@type": "ListItem"
+  },
+  {
+   "position": 22,
+   "name": "WeLab Bank",
+   "url": "https://www.laosji.net/referral/#welab",
+   "@type": "ListItem"
+  },
+  {
+   "position": 23,
+   "name": "HSBC",
+   "url": "https://www.laosji.net/referral/#hsbc",
+   "@type": "ListItem"
+  },
+  {
+   "position": 24,
+   "name": "中银香港",
+   "url": "https://www.laosji.net/referral/#bochk",
+   "@type": "ListItem"
+  },
+  {
+   "position": 25,
+   "name": "渣打银行（香港）",
+   "url": "https://www.laosji.net/referral/#standard-chartered",
+   "@type": "ListItem"
+  },
+  {
+   "position": 26,
+   "name": "东亚银行",
+   "url": "https://www.laosji.net/referral/#bea",
+   "@type": "ListItem"
+  },
+  {
+   "position": 27,
+   "name": "工银亚洲",
+   "url": "https://www.laosji.net/referral/#icbc-asia",
+   "@type": "ListItem"
+  },
+  {
+   "position": 28,
+   "name": "建银亚洲",
+   "url": "https://www.laosji.net/referral/#ccb-asia",
+   "@type": "ListItem"
+  }
+ ]
+}</script>
+<link rel="icon" href="laosji.jpeg"><title>港美股券商与银行开户优惠及邀请码｜laosji</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1120px,92%);background:#f6f8f7;color:#162d29;font:15px/1.55 system-ui;overflow-wrap:anywhere}
+header,nav,section,.actions,.brand,dialog div{display:flex;align-items:center;gap:10px}
+header{height:76px;font:bold 24px system-ui;letter-spacing:-1px;border-bottom:1px solid #dde5e0}
 
-                .referral-wrapper a { text-decoration: none !important; box-shadow: none !important; }
 
-                /* --- 头部区域 --- */
-                .referral-header {
-                    text-align: center;
-                    padding: 40px 0 30px;
-                    margin-bottom: 20px;
-                }
-                .referral-header h1 {
-                    font-size: 28px !important;
-                    font-weight: 800 !important;
-                    margin-bottom: 10px;
-                    color: var(--card-text-color-main, #1a202c);
-                }
-                .referral-header p {
-                    font-size: 15px !important;
-                    color: var(--card-text-color-secondary, #718096);
-                    margin: 0;
-                }
+section{justify-content:space-between;padding:34px 0 24px}
+h1{font-size:36px;margin:0 0 6px;letter-spacing:-1px}
+small,footer,section p{color:#61736d;font-size:13px;margin:0}
+button,a,input,select{font:inherit;font-size:14px;border:1px solid #dde6e1;background:white;color:inherit;text-decoration:none;padding:10px 15px;border-radius:11px;cursor:pointer}
+input{width:310px;cursor:text;padding:13px 18px}
+nav{margin-bottom:18px}nav button{border-radius:30px}select{margin-left:auto}
+.active,.actions a{background:#123f34;color:white;border-color:transparent}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+article,dialog{background:white;border:1px solid #e0e8e4;border-radius:19px;padding:22px;box-shadow:0 3px 8px #17392e04;min-width:0}
+article[hidden]{display:none}article{scroll-margin:24px;display:flex;flex-direction:column;min-height:300px}
+article:target{outline:3px solid #11a374;background:#f0fff6}
+.brand img{flex:none;border-radius:11px;outline:1px solid #122e2310;outline-offset:-1px;object-fit:contain}
+strong{display:block;font-size:17px}
+.share{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:5px;color:#49635b;padding:7px;border:none;background:transparent}
+b{display:block;color:#007956;font-size:29px;letter-spacing:-.6px;line-height:1.25;margin:22px 0 9px}
+.long{font-size:20px}
+summary{cursor:pointer;font-size:14px;color:#405952}
+details p{font-size:14px;margin:8px 0}
+.actions{margin-top:auto;padding-top:20px;justify-content:space-between}
+.actions button{border:1px dashed #9bb6ab;background:transparent}
+button:hover,a:hover{background:#d6f8c3;color:#133b32}
+footer{padding:24px 0 54px}
+dialog{width:min(410px,92%);color:inherit}dialog::backdrop{background:#09271e66}
+dialog div{justify-content:space-between}dialog input{width:100%;margin:14px 0}dialog a{background:#142522;color:white}
+@media(max-width:980px){main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){main{grid-template-columns:1fr}section{display:block;padding:20px 0 12px}h1{font-size:26px}input{width:100%;margin-top:14px}nav{gap:5px}nav button,select{padding:9px 8px;font-size:13px}header{height:60px}article{min-height:0;padding:18px}b{margin-top:16px}.actions{flex-wrap:wrap}}
+.apply-copy:hover{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%23233331%22%3E%3Crect%20x%3D%2211%22%20y%3D%2222%22%20width%3D%224%22%20height%3D%228%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2222%22%20width%3D%224%22%20height%3D%228%22%20rx%3D%222%22%2F%3E%3Cpath%20stroke%3D%22%23233331%22%20stroke-width%3D%221.5%22%20fill%3D%22white%22%20d%3D%22M8%2018Q4%2010%2012%209Q14%203%2020%207Q27%204%2028%2012Q34%2016%2029%2021Q29%2027%2022%2025Q18%2029%2014%2025Q6%2027%208%2018Z%22%2F%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2216%22%20rx%3D%226.5%22%20ry%3D%227.5%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2214%22%20rx%3D%224%22%20ry%3D%222.5%22%2F%3E%3Cpath%20fill%3D%22white%22%20stroke%3D%22%23233331%22%20stroke-width%3D%221.5%22%20d%3D%22M2%2011Q0%206%205%206Q8%201%2012%205Q18%204%2016%2010Q14%2014%2010%2011Q7%2014%205%2011Z%22%2F%3E%3Cg%20fill%3D%22white%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2216%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2216%22%20r%3D%221.3%22%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D%22%23ffb4bc%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20d%3D%22M7%2020h2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 11,pointer}
+h2{grid-column:1/-1;font-size:19px;margin:8px 0 0}
+.pick{background:linear-gradient(150deg,#e8f8eb,#fff 85%);border-color:#b9ddc7;align-self:stretch}
+.pick b{font-size:22px}.brief{font-size:14px;min-height:52px}
+.pick summary{color:#007956;margin-top:10px}.pick details a{display:inline-block;margin-top:10px}
+.pick .actions{flex-wrap:wrap;gap:5px}.pick .actions button,.pick .actions a{padding:10px 9px}
+main:not(:has(.pick:not([hidden]))) h2:first-child,main:not(:has(article:not(.pick):not([hidden]))) h2:nth-of-type(2){display:none}
+header a,.tg,header button{display:inline-flex;align-items:center;gap:6px;letter-spacing:0;font:500 14px system-ui}
+header .home{background:none;border:0;margin-right:auto;padding:0;gap:9px;font:bold 24px system-ui;letter-spacing:-1px}
+.home img{border-radius:11px}
+.tg{background:#e7f4fc;color:#086592;border-color:transparent}
+#wechat{border:0;border-radius:20px;text-align:center;padding:26px;box-shadow:0 16px 60px #102a2540;color:#162d29}
+#wechat::backdrop{background:#12352c55}
+#wechat button{position:absolute;right:6px;top:6px;padding:3px 10px;font-size:20px;border:none}
+#wechat img{display:block;margin:14px auto;width:206px;height:auto}
+aside{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px;padding:24px;background:#fff;border:1px solid #dde6e1;border-radius:19px}
+aside img{width:136px;height:auto}
+aside p{color:#50645d;margin:6px 0 14px}
+@media(max-width:600px){header{gap:5px}header .home{font-size:20px;gap:5px}.home img{width:32px;height:32px}header button,header .tg{padding:8px;font-size:13px}aside{flex-direction:column;text-align:center;gap:10px}}
+</style>
+<header>
+<a class="home" href="https://www.laosji.net/" aria-label="返回 laosji 博客"><img src="laosji.jpeg" width="40" height="40" alt="">laosji</a>
+<button popovertarget="wechat">公众号</button><a class="tg" href="https://t.me/+LD_hF5Oy8jJhYjM9" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.2 18.7 21q-.3 1.4-1.7.6l-8-6 9-9-11.5 7.6-5.1-1.7q-1.6-.7.3-1.5l19-8.6q1.4-.6 1.2.8"/></svg>加入交流群</a>
+</header>
+<div id="wechat" popover><button aria-label="关闭二维码" popovertarget="wechat" popovertargetaction="hide">×</button><strong>微信公众号</strong><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><small>微信扫码或长按保存后识别</small></div>
+<section><div><h1>港美股券商与银行“羊毛”</h1><p>28 家机构 · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
+<nav><button class=active>全部 28</button><button>券商 16</button><button>银行 12</button><select aria-label="地区"><option value="">全部地区</option><option>美国</option><option>澳门</option><option>香港</option><option>中国大陆</option><option>欧盟</option><option>英国</option><option>新加坡</option><option>全球</option></select></nav>
+<main>
+<h2>★ 特别推荐</h2>
+<article class="pick" data-type="银行" data-region="澳门" id="ant-bank">
+<div class="brand"><img src="icons/ant-bank.jpg" width="44" height="44" alt=""><div><strong>澳门蚂蚁银行</strong><small>银行 · 2027-01-04 截止</small></div>
+<button class="share" aria-label="分享澳门蚂蚁银行"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b>58 港元英伟达抵扣卡</b><div class="brief">身处澳门的合资格新客，向「财富」账户净存入满 3,000 港元可额外领取。</div>
+<details><summary>查看领取条件</summary><p>双旦加码期为 2026 年 12 月 21 日至 2027 年 1 月 4 日。抵扣卡有效期 90 天，买入 NVDA 时按规则抵扣，不能提现。</p></details>
+<div class="actions"><button class="copy" data-code="LPA8T25Q">LPA8T25Q　复制</button><a href="https://render.alipay.com/p/c/180020570000149153/index.html?invite-code=LPA8T25Q" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article class="pick" data-type="券商" data-region="" id="beta">
+<div class="brand"><img src="icons/beta.jpg" width="44" height="44" alt=""><div><strong>贝塔国际证券</strong><small>券商 · 2026-12-31 截止</small></div>
+<button class="share" aria-label="分享贝塔国际证券"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b>最高 3,400 港元卡券</b><div class="brief">净入金任务最高 400 港元，股票转仓最高 3,000 港元，两项可叠加。</div>
+<details><summary>查看领取条件</summary><p>12 月首次开户的新客，净入金 1 万港元起，转仓 10 万港元起。拿满需净入金 5 万港元、完成 4 笔买入，另转入市值 100 万港元的证券，并分别完成最长 60 天的留存任务。每项只取最高达标档位。</p></details>
+<div class="actions"><button class="copy" data-code="TQPHCUVC">TQPHCUVC　复制</button><a href="https://betaints.activity.wbrks.com/pages/beta/13278/index.html?app_id=beta&amp;org_id=1&amp;channel=BETA2610&amp;account_channel=hk_beta&amp;invite-code=TQPHCUVC&amp;utm_source=beta_app_share" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article class="pick" data-type="券商" data-region="" id="gigamoney">
+<div class="brand"><img src="icons/gigamoney.jpg" width="44" height="44" alt=""><div><strong>腾达证券 GigaMoney</strong><small>券商 · 2026-12-31 截止</small></div>
+<button class="share" aria-label="分享腾达证券 GigaMoney"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b>最高 4 股 ANT.US</b><div class="brief">净入资满 1 万港元可享港美股终身免佣。另有股票卡和基金年化 6% 加息。</div>
+<details><summary>查看领取条件</summary><p>12 月新开户或此前从未入资的合资格客户可参加。免佣不含平台费等费用。<br><br>累计净入资满 2 万、10 万、30 万港元，合计分别可获 1、2、4 股 ANT.US。各档每日须保持达标，满 30 天和 90 天各发一半股票卡，发放后 30 天内兑换。<br><br>净入资满 1 万港元并申购指定基金，须在 2027 年 1 月 8 日前确认份额。年化加息 6%，连续 180 天，每日计息本金上限 1 万港元，最高约 296 港元。<br><a href="https://gigamoney.com/zh-HK/support/28nggs8/chtz7s" target="_blank" rel="noopener">官方活动条款 ↗</a></p></details>
+<div class="actions"><button class="copy" data-code="XDMUSE6J">XDMUSE6J　复制</button><a href="https://gigamoney.app.wbrks.com/session/login?app_id=winner&amp;org_id=1&amp;account_channel=hk_winner&amp;channel=kol&amp;invite-code=XDMUSE6J" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<h2>更多优惠</h2>
+<article data-type="券商" data-region="美国 · 香港" id="tiger">
+<div class="brand"><img src="icons/tiger.jpg" width="44" height="44" alt=""><div><strong>老虎证券</strong><small>券商 · 美国 · 香港</small></div>
+<button class="share" aria-label="分享老虎证券"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">最高 $200</b>
+<details><summary>首次开户 · 入金≥$2000</summary><p>首次开户 | 入金≥$2000 | 地区: US, HK | 长期有效 邀请码 laosji</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="laosji">laosji　复制</button><a href="https://tigr.link/7gIFaD" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="美国 · 香港 · 欧盟" id="ibkr">
+<div class="brand"><img src="icons/ibkr.jpg" width="44" height="44" alt=""><div><strong>盈透证券</strong><small>券商 · 美国 · 香港 · 欧盟</small></div>
+<button class="share" aria-label="分享盈透证券"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">最高 $1,000</b>
+<details><summary>被推荐人入金交易</summary><p>被推荐人入金交易 | 地区: US, HK, EU | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.interactivebrokers.com/referral/chao135" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="sofi">
+<div class="brand"><img src="icons/sofi.jpg" width="44" height="44" alt=""><div><strong>SoFi</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享SoFi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">$25</b>
+<details><summary>需要ITIN · 美国手机号</summary><p>需要ITIN | 美国手机号 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.sofi.com/invite/money?gcp=9a5b3723-5ab3-476c-abb5-4247030c6b64&amp;isAliasGcp=false" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="" id="fidelity">
+<div class="brand"><img src="icons/fidelity.jpg" width="44" height="44" alt=""><div><strong>Fidelity 富达基金</strong><small>券商 · 地区待确认</small></div>
+<button class="share" aria-label="分享Fidelity 富达基金"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">免费取现</b>
+<details><summary>现金管理账户余额≥$250</summary><p>现金管理账户余额≥$250 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://fidelity.app.link/e/eozGEMuJLXb" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="revolut">
+<div class="brand"><img src="icons/revolut.jpg" width="44" height="44" alt=""><div><strong>Revolut</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享Revolut"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">$10-$150 现金</b>
+<details><summary>需要ITIN · 美国手机号</summary><p>需要ITIN | 美国手机号 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.revolut.com/en-US/referral/?referral-code=chaod%21JUN2-25-AR-US-H1-REFBLOCK-AE" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="新加坡" id="moomoo-sg">
+<div class="brand"><img src="icons/moomoo-sg.jpg" width="44" height="44" alt=""><div><strong>Moomoo SG</strong><small>券商 · 新加坡</small></div>
+<button class="share" aria-label="分享Moomoo SG"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">$20</b>
+<details><summary>通过邀请链接注册 · 存入S$100</summary><p>通过邀请链接注册 | 存入S$100 | 地区: SG | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://j.moomoo.com/017wOA" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="香港" id="fsmone">
+<div class="brand"><img src="icons/fsmone.jpg" width="44" height="44" alt=""><div><strong>FSMOne</strong><small>券商 · 香港</small></div>
+<button class="share" aria-label="分享FSMOne"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">注册即享多重优惠</b>
+<details><summary>使用邀请码 LAOSJI（必须大写） · 首3个月…</summary><p>使用邀请码 LAOSJI（必须大写） | 首3个月国债免认购费 | 地区: HK | 长期有效 邀请码 LAOSJI</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="LAOSJI">LAOSJI　复制</button><a href="https://www.fsmone.com.hk/en/join-us?promo=LAOSJI" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="香港 · 中国大陆" id="usmart-hk">
+<div class="brand"><img src="icons/usmart-hk.jpg" width="44" height="44" alt=""><div><strong>盈立证券（香港）</strong><small>券商 · 香港 · 中国大陆</small></div>
+<button class="share" aria-label="分享盈立证券（香港）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">460HKD</b>
+<details><summary>需要身份证 · 需要海外银行账户（用于入金和账户证…</summary><p>需要身份证 | 需要海外银行账户（用于入金和账户证明） | 地区: 香港, 中国大陆 | 长期有效 邀请码 U02457</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="U02457">U02457　复制</button><a href="https://m.usmart66.com/webapp/open-account/apply.html?ICode=U02457#/register" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="香港" id="chief">
+<div class="brand"><img src="icons/chief.jpg" width="44" height="44" alt=""><div><strong>致富证券</strong><small>券商 · 香港</small></div>
+<button class="share" aria-label="分享致富证券"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">1000HKD</b>
+<details><summary>需要身份证 · 大陆开户无需地址证明</summary><p>需要身份证 | 大陆开户无需地址证明 | 地区: 香港 | 长期有效 邀请码 DC6789</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="DC6789">DC6789　复制</button><a href="https://ca.chiefgroup.com.hk/hk/open/start?PromoCode=DC6789" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="香港" id="zhuorui">
+<div class="brand"><img src="icons/zhuorui.jpg" width="44" height="44" alt=""><div><strong>卓锐证券</strong><small>券商 · 香港</small></div>
+<button class="share" aria-label="分享卓锐证券"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">1,200HKD</b>
+<details><summary>需要海外地址证明或券商存量证明 · 股票现金券和基…</summary><p>需要海外地址证明或券商存量证明 | 股票现金券和基金加息券二选一 | 地区: 香港 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://openindie.zrsec.com/zhuorui_web_h5/?channelId=100283" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="" id="schwab">
+<div class="brand"><img src="icons/schwab.jpg" width="44" height="44" alt=""><div><strong>嘉信理财（Charles Schwab）</strong><small>券商 · 地区待确认</small></div>
+<button class="share" aria-label="分享嘉信理财（Charles Schwab）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">开户即享零佣金交易</b>
+<details><summary>年满18岁 · 提供有效身份证明（护照或身份证）</summary><p>年满18岁 | 提供有效身份证明（护照或身份证） | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.schwab.com/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="全球" id="mystonks">
+<div class="brand"><img src="icons/mystonks.png" width="44" height="44" alt=""><div><strong>Mystonks (麦通)</strong><small>券商 · 全球</small></div>
+<button class="share" aria-label="分享Mystonks (麦通)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">$15</b>
+<details><summary>无需银行账户 · 使用USDT交易</summary><p>无需银行账户 | 使用USDT交易 | 地区: 全球 | 长期有效 邀请码 GPak60</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="GPak60">GPak60　复制</button><a href="https://mystonks.org/?code=GPak60" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="英国" id="freetrade">
+<div class="brand"><img src="icons/freetrade.jpg" width="44" height="44" alt=""><div><strong>Freetrade</strong><small>券商 · 英国</small></div>
+<button class="share" aria-label="分享Freetrade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">£10-100</b>
+<details><summary>通过邀请链接注册 · 入金£50</summary><p>通过邀请链接注册 | 入金£50 | 地区: UK | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://t.co/EzlrCxdW3z" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="美国" id="ninjatrader">
+<div class="brand"><img src="icons/ninjatrader.jpg" width="44" height="44" alt=""><div><strong>NinjaTrader</strong><small>券商 · 美国</small></div>
+<button class="share" aria-label="分享NinjaTrader"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">$50</b>
+<details><summary>开设NinjaTrader Brokerage账户…</summary><p>开设NinjaTrader Brokerage账户 | 入金至少$400 | 地区: US | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://ninjatraderdomesticvendor.sjv.io/aOdYvQ" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="全球 · 新加坡" id="ifast-sg">
+<div class="brand"><img src="icons/ifast-sg.jpg" width="44" height="44" alt=""><div><strong>iFAST环球市场</strong><small>券商 · 全球 · 新加坡</small></div>
+<button class="share" aria-label="分享iFAST环球市场"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="long">通过推广链接开立iFAST新账户</b>
+<details><summary>通过指定推广链接提交开户申请 · 完成身份验证并通…</summary><p>通过指定推广链接提交开户申请 | 完成身份验证并通过审核 | 地区: 全球, 新加坡 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.ifastgm.com.sg/igm/main/account-opening?setupId=431362af799b4a3d94ce69d451cc22ec" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="券商" data-region="新加坡" id="usmart-sg">
+<div class="brand"><img src="icons/usmart-sg.jpg" width="44" height="44" alt=""><div><strong>uSMART盈立证券（新加坡）</strong><small>券商 · 新加坡</small></div>
+<button class="share" aria-label="分享uSMART盈立证券（新加坡）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="long">最高202美元现金+股票+券</b>
+<details><summary>注册新账户即可获得 · USD 14新人礼：7张U…</summary><p>注册新账户即可获得 | USD 14新人礼：7张USD 2现金券 | 地区: SG | 长期有效 邀请码 7mk0</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="7mk0">7mk0　复制</button><a href="https://m.usmartsg66.com/promo/overseas/bonus-dec.html?ICode=7mk0&amp;langType=1&amp;Id=" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="za-bank">
+<div class="brand"><img src="icons/za-bank.jpg" width="44" height="44" alt=""><div><strong>ZA Bank</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享ZA Bank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="long">HKD 2,026 + 10%-20% 定存利率</b>
+<details><summary>奖赏 1: 3% 股票回赠及价值 HKD 2,02…</summary><p>奖赏 1: 3% 股票回赠及价值 HKD 2,026 奖赏（ZA Card 3% 回赠、基金券包 HKD 900、股票券包 HKD 1,000、兑换券 HKD 126） | 奖赏 2: 好友完成入金条件，可获 10% 港元定存年利率（+9.9% p.a. 7天加息券） | 长期有效 邀请码 NUGAP7</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="NUGAP7">NUGAP7　复制</button><a href="https://l.za.group/EFxA9" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="英国" id="ifast-gb">
+<div class="brand"><img src="icons/ifast-gb.jpg" width="44" height="44" alt=""><div><strong>iFastGB</strong><small>银行 · 英国</small></div>
+<button class="share" aria-label="分享iFastGB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">£5</b>
+<details><summary>通过邀请链接注册 · 存入£500</summary><p>通过邀请链接注册 | 存入£500 | 地区: UK | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.ifastgb.com/tellafriend/chaod1702" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
 
-                /* --- 吸顶工具栏 --- */
-                .sticky-tools {
-                    position: sticky;
-                    top: 0;
-                    z-index: 50;
-                    background-color: var(--card-background, #fff);
-                    padding: 15px 0;
-                    transition: all 0.3s ease;
-                    margin-bottom: 10px;
-                }
-                .sticky-tools.is-stuck {
-                    border-bottom: 1px solid var(--border-color, #eee);
-                    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-                    margin-left: -20px;
-                    margin-right: -20px;
-                    padding-left: 20px;
-                    padding-right: 20px;
-                }
-
-                /* 搜索框 */
-                .search-wrapper { margin-bottom: 15px; width: 100%; }
-                .search-input {
-                    width: 100%;
-                    padding: 12px 20px 12px 40px;
-                    border-radius: 8px;
-                    border: 1px solid var(--border-color, #ddd);
-                    background-color: var(--body-background, #f9f9f9);
-                    color: var(--body-text-color, #333);
-                    font-size: 14px;
-                    outline: none;
-                    transition: all 0.2s;
-                }
-                .search-input:focus {
-                    border-color: #667eea;
-                    background-color: var(--card-background, #fff);
-                }
-
-                /* 分类导航 */
-                .category-nav {
-                    display: flex;
-                    gap: 8px;
-                    overflow-x: auto;
-                    padding-bottom: 5px;
-                    scrollbar-width: none;
-                }
-                .category-nav::-webkit-scrollbar { display: none; }
-
-                .nav-btn {
-                    flex-shrink: 0;
-                    white-space: nowrap;
-                    padding: 6px 14px;
-                    border-radius: 6px;
-                    border: 1px solid var(--border-color, #eee);
-                    font-size: 13px;
-                    font-weight: 500;
-                    cursor: pointer;
-                    background-color: var(--body-background, #fff);
-                    color: var(--body-text-color, #555);
-                    transition: all 0.2s;
-                }
-                .nav-btn:hover { background-color: #f0f0f0; }
-                .nav-btn.active {
-                    background-color: #667eea !important;
-                    color: #fff !important;
-                    border-color: #667eea;
-                }
-
-                /* --- 表格样式 --- */
-                .category-section { margin-bottom: 30px; }
-                .category-title {
-                    padding: 10px 0;
-                    font-size: 18px;
-                    font-weight: bold;
-                    color: var(--card-text-color-main, #333);
-                    border-bottom: 2px solid var(--border-color, #eee);
-                    margin-bottom: 10px;
-                }
-
-                .table-container { width: 100%; overflow-x: auto; }
-                .referral-table {
-                    width: 100%;
-                    min-width: 900px; 
-                    border-collapse: collapse;
-                    table-layout: fixed;
-                }
-                
-                .referral-table th {
-                    text-align: left;
-                    padding: 12px 10px;
-                    font-size: 13px;
-                    color: #888;
-                    font-weight: normal;
-                    border-bottom: 1px solid var(--border-color, #eee);
-                }
-                
-                .referral-table td {
-                    padding: 16px 10px;
-                    vertical-align: top;
-                    border-bottom: 1px solid var(--border-color, #eee);
-                    font-size: 14px;
-                    color: var(--body-text-color, #333);
-                }
-                .referral-table tr:hover td { background-color: var(--body-background, #f9f9f9); }
-
-                /* --- Bonus 列布局 (修复换行) --- */
-                .bonus-cell {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 4px; /* 稍微紧凑一点 */
-                }
-                .bonus-text {
-                    color: #333; 
-                    font-weight: 500;
-                    font-size: 14px;
-                    line-height: 1.4;
-                    white-space: normal;
-                    margin-bottom: 4px;
-                }
-                /* 状态和时间垂直排列 */
-                .bonus-meta {
-                    display: flex;
-                    flex-direction: column; /* 关键：强制垂直排列 */
-                    gap: 2px;
-                    font-size: 12px;
-                    color: #888;
-                }
-                /* 单行状态项 */
-                .meta-row {
-                    display: flex;
-                    align-items: center;
-                    gap: 4px;
-                }
-
-                /* --- 邀请码与按钮 (修复复制按钮换行) --- */
-                .invite-group {
-                    display: flex;
-                    flex-direction: row; /* 左右排列 */
-                    align-items: center;
-                    gap: 8px;
-                    flex-wrap: wrap; /* 允许在极窄情况下换行，但按钮内部不换行 */
-                }
-                .code-text {
-                    font-family: monospace;
-                    font-size: 13px;
-                    color: #555;
-                }
-                /* 复制按钮 - 强制不换行 */
-                .btn-copy {
-                    display: inline-flex !important; /* 保证 Flex 布局 */
-                    align-items: center;
-                    justify-content: center;
-                    gap: 4px;
-                    padding: 4px 8px;
-                    font-size: 12px;
-                    border: 1px solid #ddd;
-                    background-color: #fff;
-                    border-radius: 4px;
-                    cursor: pointer;
-                    color: #555;
-                    transition: all 0.2s;
-                    white-space: nowrap !important; /* 核心修复：禁止内部换行 */
-                    min-width: fit-content; /* 核心修复：宽度自适应内容 */
-                }
-                .btn-copy:hover { background-color: #f0f0f0; border-color: #ccc; }
-
-                .btn-claim {
-                    display: inline-block;
-                    padding: 6px 12px;
-                    font-size: 13px;
-                    background-color: #fff;
-                    border: 1px solid #ddd;
-                    border-radius: 4px;
-                    color: #333;
-                    text-align: center;
-                    cursor: pointer;
-                    white-space: nowrap;
-                    transition: all 0.2s;
-                }
-                .btn-claim:hover {
-                    background-color: #667eea;
-                    color: #fff;
-                    border-color: #667eea;
-                }
-
-                .badge-check { color: #10b981; font-size: 13px; line-height: 1; }
-                
-                .close-btn {
-                    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-                    background: none; border: none; font-size: 18px; cursor: pointer;
-                    opacity: 0.5; padding: 5px; display: none; color: inherit;
-                }
-
-                .no-results { text-align: center; padding: 60px 0; opacity: 0.6; display: none; }
-                .referral-footer {
-                    text-align: center; padding: 30px 0; margin-top: 20px;
-                    border-top: 1px solid var(--border-color, #eee);
-                    font-size: 12px; opacity: 0.6;
-                }
-
-                /* 深色模式 */
-                [data-scheme="dark"] .search-input { background-color: #2d3748; border-color: #4a5568; color: #e2e8f0; }
-                [data-scheme="dark"] .nav-btn { background-color: #2d3748; border-color: #4a5568; color: #e2e8f0; }
-                [data-scheme="dark"] .nav-btn.active { background-color: #667eea; border-color: #667eea; }
-                [data-scheme="dark"] .btn-copy, [data-scheme="dark"] .btn-claim { background-color: #2d3748; border-color: #4a5568; color: #e2e8f0; }
-                [data-scheme="dark"] .btn-claim:hover { background-color: #667eea; color: #fff; }
-                [data-scheme="dark"] .referral-table tr:hover td { background-color: #2d3748; }
-                [data-scheme="dark"] .bonus-text { color: #e2e8f0; }
-            </style>
-
-            <div class="referral-wrapper">
-                <header class="referral-header">
-                    <h1>云开户福利</h1>
-                    <p>精选券商、银行、加密货币交易所开户优惠</p>
-                </header>
-
-                <div class="sticky-tools" id="sticky-tools">
-                    <div style="position: relative; width: 100%;">
-                        <button id="closeStickyBtn" class="close-btn">✕</button>
-                        <div class="search-wrapper">
-                            <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索：盈透、USDT、开户奖励...">
-                        </div>
-                        <div class="category-nav" id="categoryNav"></div>
-                    </div>
-                </div>
-
-                <div id="content-area">
-                    <div id="noResults" class="no-results">
-                        <div style="font-size: 48px; margin-bottom: 10px;">😕</div>
-                        <p>未找到匹配结果</p>
-                    </div>
-                    <div id="categorySections"></div>
-                    <footer class="referral-footer">
-                        <p>最后更新：<span id="lastUpdate" style="font-weight: bold;"></span></p>
-                    </footer>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <script src="/js/referral.js"></script>
+<article data-type="银行" data-region="" id="welab">
+<div class="brand"><img src="icons/welab.jpg" width="44" height="44" alt=""><div><strong>WeLab Bank</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享WeLab Bank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">335HKD</b>
+<details><summary>年满18岁 · 持有香港身份证或内地身份证</summary><p>年满18岁 | 持有香港身份证或内地身份证 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.welab.bank/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="hsbc">
+<div class="brand"><img src="icons/hsbc.jpg" width="44" height="44" alt=""><div><strong>HSBC</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享HSBC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">HKD 3,800</b>
+<details><summary>年满18岁 · 持有有效身份证件</summary><p>年满18岁 | 持有有效身份证件 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.hsbc.com.hk/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="bochk">
+<div class="brand"><img src="icons/bochk.jpg" width="44" height="44" alt=""><div><strong>中银香港</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享中银香港"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="long">最高300港币现金 + BoC Pay 50港币券</b>
+<details><summary>全新开立或提升至「智盈理财」账户 · 综合理财总值…</summary><p>全新开立或提升至「智盈理财」账户 | 综合理财总值50万元至100万元以下：奖赏300港币 | 长期有效 邀请码 M26996872070</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="M26996872070">M26996872070　复制</button><a href="https://www.bochk.com/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="香港" id="standard-chartered">
+<div class="brand"><img src="icons/standard-chartered.jpg" width="44" height="44" alt=""><div><strong>渣打银行（香港）</strong><small>银行 · 香港</small></div>
+<button class="share" aria-label="分享渣打银行（香港）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="long">最高22,000港币现金或22万里数</b>
+<details><summary>全新客户开立综合理财服务账户并存入新资金 · 优先…</summary><p>全新客户开立综合理财服务账户并存入新资金 | 优先理财：高达HK$22,000现金回赠或220,000「亚洲万里通」里数 | 地区: HK | 长期有效 邀请码 A5669256</p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="copy" data-code="A5669256">A5669256　复制</button><a href="https://www.sc.com/hk/zh/referral/?p=bp&amp;referid=A5669256" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="bea">
+<div class="brand"><img src="icons/bea.jpg" width="44" height="44" alt=""><div><strong>东亚银行</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享东亚银行"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">新客户开户礼遇</b>
+<details><summary>年满18岁 · 持有有效身份证件</summary><p>年满18岁 | 持有有效身份证件 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.hkbea.com/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="icbc-asia">
+<div class="brand"><img src="icons/icbc-asia.jpg" width="44" height="44" alt=""><div><strong>工银亚洲</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享工银亚洲"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">新客户开户迎新礼遇</b>
+<details><summary>年满18岁 · 持有有效身份证件（支持内地身份证）</summary><p>年满18岁 | 持有有效身份证件（支持内地身份证） | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.icbcasia.com/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
+<article data-type="银行" data-region="" id="ccb-asia">
+<div class="brand"><img src="icons/ccb-asia.jpg" width="44" height="44" alt=""><div><strong>建银亚洲</strong><small>银行 · 地区待确认</small></div>
+<button class="share" aria-label="分享建银亚洲"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
+<b class="">新客户专享开户优惠</b>
+<details><summary>年满18岁 · 持有有效身份证件</summary><p>年满18岁 | 持有有效身份证件 | 长期有效 </p><small>活动尚未重新核实，请以官方条款为准。</small></details>
+<div class="actions"><button class="apply-copy" title="薅它">复制羊毛链接</button><a href="https://www.asia.ccb.com/" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
+</article>
 </main>
-{{ end }}
+<p hidden id="empty">没有匹配的优惠，请调整筛选条件。</p>
+<aside><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><div><strong>关注 laosji</strong><p>微信扫码关注公众号，获取开户攻略和优惠更新。</p><a class="tg" href="https://t.me/+LD_hF5Oy8jJhYjM9" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.2 18.7 21q-.3 1.4-1.7.6l-8-6 9-9-11.5 7.6-5.1-1.7q-1.6-.7.3-1.5l19-8.6q1.4-.6 1.2.8"/></svg>加入交流群</a></div></aside>
+<footer>部分链接为邀请链接，本站可能获得推荐奖励。活动尚未重新核实，申请前请确认官方条款。</footer>
+<dialog aria-label="分享优惠"><div><strong></strong><button aria-label="关闭" onclick="this.closest('dialog').close()">✕</button></div>
+<input readonly aria-label="优惠直达链接" onclick="this.select()"><div><button id="copyLink">复制链接</button><a target="_blank" rel="noopener">分享到 𝕏 ↗</a></div><p></p></dialog>
+<script>
+const rows=[...document.querySelectorAll('article')],tabs=[...document.querySelectorAll('nav button')]
+const search=document.querySelector('input'),region=document.querySelector('select'),modal=document.querySelector('dialog'),link=modal.querySelector('input')
+let type=''
+function filter(){
+ for(const row of rows)row.hidden=!(row.dataset.type.includes(type)&&row.dataset.region.includes(region.value)&&(row.textContent+(row.id==='beta'?'贝塔证券':'')+(row.id==='gigamoney'?'giga money':'')).toLowerCase().includes(search.value.trim().toLowerCase()))
+ document.querySelector('#empty').hidden=rows.some(r=>!r.hidden)
+}
+function selectType(btn){
+ tabs.forEach(t=>t.classList.toggle('active',t===btn))
+ type=btn===tabs[0]?'':btn.textContent.split(' ')[0]
+ filter()
+}
+tabs.forEach(btn=>btn.onclick=()=>selectType(btn))
+search.oninput=region.onchange=filter
+function locate(){
+ const row=rows.find(r=>'#'+r.id===location.hash)
+ if(!row)return
+ search.value=region.value=''
+ selectType(tabs[0])
+ row.querySelector('details').open=true
+ requestAnimationFrame(()=>row.scrollIntoView({block:'center'}))
+}
+window.addEventListener('hashchange',locate)
+window.addEventListener('load',locate)
+async function copy(btn,value){
+ const old=btn.textContent
+ try{await navigator.clipboard.writeText(value);btn.textContent='已复制 ✓'}
+ catch{prompt('请手动复制',value);return}
+ btn.disabled=true
+ setTimeout(()=>{btn.textContent=old;btn.disabled=false},1400)
+}
+document.querySelectorAll('.apply-copy').forEach(btn=>btn.onclick=()=>copy(btn,btn.parentElement.querySelector('a').href))
+document.querySelectorAll('.copy').forEach(btn=>btn.onclick=()=>copy(btn,btn.dataset.code))
+document.querySelector('#copyLink').onclick=e=>copy(e.currentTarget,link.value)
+for(const row of rows)row.querySelector('.share').onclick=()=>{
+ const name=row.querySelector('strong').textContent
+ modal.querySelector('strong').textContent='分享 · '+name
+ link.value=location.origin+location.pathname+'#'+row.id
+ const x=modal.querySelector('a')
+ x.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(name+' 开户优惠｜查看申请条件')+'&url='+encodeURIComponent(link.value)
+ x.hidden=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)
+ modal.querySelector('p').textContent=x.hidden?'本地预览链接仅限本机使用，上线后可分享到 X。':'打开链接将直接定位到该优惠。'
+ modal.showModal()
+}
+</script></html>
