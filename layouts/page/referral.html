@@ -220,7 +220,7 @@ dialog div{justify-content:space-between}dialog input{width:100%;margin:14px 0}d
 @media(max-width:700px){main{grid-template-columns:1fr}section{display:block;padding:20px 0 12px}h1{font-size:26px}input{width:100%;margin-top:14px}nav{gap:5px}nav button,select{padding:9px 8px;font-size:13px}header{height:60px}article{min-height:0;padding:18px}b{margin-top:16px}.actions{flex-wrap:wrap}}
 .apply-copy:hover{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%23233331%22%3E%3Crect%20x%3D%2211%22%20y%3D%2222%22%20width%3D%224%22%20height%3D%228%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2222%22%20width%3D%224%22%20height%3D%228%22%20rx%3D%222%22%2F%3E%3Cpath%20stroke%3D%22%23233331%22%20stroke-width%3D%221.5%22%20fill%3D%22white%22%20d%3D%22M8%2018Q4%2010%2012%209Q14%203%2020%207Q27%204%2028%2012Q34%2016%2029%2021Q29%2027%2022%2025Q18%2029%2014%2025Q6%2027%208%2018Z%22%2F%3E%3Cellipse%20cx%3D%229%22%20cy%3D%2216%22%20rx%3D%226.5%22%20ry%3D%227.5%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2214%22%20rx%3D%224%22%20ry%3D%222.5%22%2F%3E%3Cpath%20fill%3D%22white%22%20stroke%3D%22%23233331%22%20stroke-width%3D%221.5%22%20d%3D%22M2%2011Q0%206%205%206Q8%201%2012%205Q18%204%2016%2010Q14%2014%2010%2011Q7%2014%205%2011Z%22%2F%3E%3Cg%20fill%3D%22white%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2216%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2216%22%20r%3D%221.3%22%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D%22%23ffb4bc%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20d%3D%22M7%2020h2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 11,pointer}
 h2{grid-column:1/-1;font-size:19px;margin:8px 0 0}
-.pick{background:linear-gradient(150deg,#e8f8eb,#fff 85%);border-color:#b9ddc7;align-self:stretch}
+.pick{background:linear-gradient(150deg,#e8f8eb,#fff 85%);border-color:#b9ddc7;align-self:start}
 .pick b{font-size:22px}.brief{font-size:14px;min-height:52px}
 .pick summary{color:#007956;margin-top:10px}.pick details a{display:inline-block;margin-top:10px}
 .pick .actions{flex-wrap:wrap;gap:5px}.pick .actions button,.pick .actions a{padding:10px 9px}
@@ -237,6 +237,15 @@ aside{display:flex;align-items:center;justify-content:center;gap:24px;margin-top
 aside img{width:136px;height:auto}
 aside p{color:#50645d;margin:6px 0 14px}
 @media(max-width:600px){header{gap:5px}header .home{font-size:20px;gap:5px}.home img{width:32px;height:32px}header button,header .tg{padding:8px;font-size:13px}aside{flex-direction:column;text-align:center;gap:10px}}
+.pick em{font-style:normal;font-weight:650;color:#096349}
+#activity{display:flex;align-items:center;gap:10px;background:#eaf5ed;border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:14px}
+#activity span{font-size:12px;background:#fff;color:#32614a;border-radius:7px;padding:3px 7px;flex:none}
+#activity a{background:none;border:0;border-radius:0;padding:0;color:#164934;line-height:1.6}
+#activity a:hover{text-decoration:underline}
+#activity button{margin-left:auto;flex:none;background:none;border:0;padding:5px;color:#315b4a}
+@media(max-width:600px){#activity{gap:6px;padding:7px 8px;min-height:62px}#activity a,#activity button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){#activity .enter{animation:arrive .45s ease-out}}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 </style>
 <header>
 <a class="home" href="https://www.laosji.net/" aria-label="返回 laosji 博客"><img src="laosji.jpeg" width="40" height="40" alt="">laosji</a>
@@ -244,14 +253,27 @@ aside p{color:#50645d;margin:6px 0 14px}
 </header>
 <div id="wechat" popover><button aria-label="关闭二维码" popovertarget="wechat" popovertargetaction="hide">×</button><strong>微信公众号</strong><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><small>微信扫码或长按保存后识别</small></div>
 <section><div><h1>港美股券商与银行“羊毛”</h1><p>28 家机构 · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
+<div id="activity" role="group" aria-label="模拟领取动态">
+<span>示例</span><a href="#ant-bank">3 分钟前，***** 薅了澳门蚂蚁银行羊毛</a>
+<button type="button">暂停</button></div>
 <nav><button class=active>全部 28</button><button>券商 16</button><button>银行 12</button><select aria-label="地区"><option value="">全部地区</option><option>美国</option><option>澳门</option><option>香港</option><option>中国大陆</option><option>欧盟</option><option>英国</option><option>新加坡</option><option>全球</option></select></nav>
 <main>
 <h2>★ 特别推荐</h2>
 <article class="pick" data-type="银行" data-region="澳门" id="ant-bank">
-<div class="brand"><img src="icons/ant-bank.jpg" width="44" height="44" alt=""><div><strong>澳门蚂蚁银行</strong><small>银行 · 2027-01-04 截止</small></div>
+<div class="brand"><img src="icons/ant-bank.jpg" width="44" height="44" alt=""><div><strong>澳门蚂蚁银行</strong><small>银行 · 澳门双旦新客礼</small></div>
 <button class="share" aria-label="分享澳门蚂蚁银行"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>分享</button></div>
-<b>58 港元英伟达抵扣卡</b><div class="brief">身处澳门的合资格新客，向「财富」账户净存入满 3,000 港元可额外领取。</div>
-<details><summary>查看领取条件</summary><p>双旦加码期为 2026 年 12 月 21 日至 2027 年 1 月 4 日。抵扣卡有效期 90 天，买入 NVDA 时按规则抵扣，不能提现。</p></details>
+<b>90 天定存年利率最高 6.9%</b>
+<div class="brief">「财富」净存入满 3,000 港元，达标送 2 股阿里。限时加送 58 港元英伟达财富抵扣卡。</div>
+<details><summary>查看双旦新客礼及领取条件</summary>
+<p><em>限时加码</em>　2026 年 12 月 21 日至 2027 年 1 月 4 日，身处澳门的合资格新客满足上述净存入要求，可获 58 港元抵扣卡。买入 NVDA 时使用，有效期 90 天，不可提现。</p>
+<p><em>12 月开户礼</em>　符合条件可获 10 美元期权抵扣卡。以下各项按各自活动期限及条件领取。</p>
+<p><em>入金及留存</em>　「财富」净存入满 3,000 港元，达标获 2 股阿里巴巴。按要求留存 30 天再获 2 股小米。</p>
+<p><em>费率优惠</em>　1 月 15 日至 4 月 14 日，每月最高抵扣 200 港元，3 个月合计最高 600 港元。</p>
+<p><em>港元定存</em>　入金达标后，合资格新资金另办 90 天定存，使用加息券，计息本金上限 1 万港元。按海报基础年利率 2.9% 加 4 个百分点计算，最高年利率 6.9%，基础利率可能变化。</p>
+<p><em>交易加码</em>　首次入金后 14 天内买入达标，累计最高可获 150 港元。</p>
+<p><em>尊享礼</em>　净存入至少 100 万港元并留存 90 天。iPhone DUO 需完成 300 次交易，iPhone 18 Pro 需完成 100 次交易。</p>
+<small>据活动海报整理，具体资格和期限以银行 App 为准。</small><br>
+<a href="https://www.laosji.net/p/antbank-macau-christmas-2026/" target="_blank" rel="noopener">查看完整攻略与海报 ↗</a></details>
 <div class="actions"><button class="copy" data-code="LPA8T25Q">LPA8T25Q　复制</button><a href="https://render.alipay.com/p/c/180020570000149153/index.html?invite-code=LPA8T25Q" target="_blank" rel="noopener sponsored">查看活动 ↗</a></div>
 </article>
 <article class="pick" data-type="券商" data-region="" id="beta">
@@ -472,7 +494,7 @@ function locate(){
  search.value=region.value=''
  selectType(tabs[0])
  row.querySelector('details').open=true
- requestAnimationFrame(()=>row.scrollIntoView({block:'center'}))
+ requestAnimationFrame(()=>row.scrollIntoView({block:row.offsetHeight>innerHeight-48?'start':'center'}))
 }
 window.addEventListener('hashchange',locate)
 window.addEventListener('load',locate)
@@ -496,4 +518,21 @@ for(const row of rows)row.querySelector('.share').onclick=()=>{
  modal.querySelector('p').textContent=x.hidden?'本地预览链接仅限本机使用，上线后可分享到 X。':'打开链接将直接定位到该优惠。'
  modal.showModal()
 }
+const ticker=document.querySelector('#activity')
+const notice=ticker.querySelector('a'),toggle=ticker.querySelector('button')
+const examples=[['ant-bank',3],['beta',5],['gigamoney',8],['tiger',12],['ibkr',16]]
+let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function updateToggle(){toggle.textContent=paused?'播放':'暂停'}
+updateToggle()
+toggle.onclick=()=>{paused=!paused;updateToggle()}
+notice.onclick=()=>{if(location.hash===notice.hash)locate()}
+setInterval(()=>{
+ if(paused||document.hidden||notice.matches(':hover')||notice===document.activeElement||modal.open)return
+ index=(index+1)%examples.length
+ const [id,minutes]=examples[index]
+ notice.href='#'+id
+ notice.textContent=minutes+' 分钟前，***** 薅了'+document.getElementById(id).querySelector('strong').textContent+'羊毛'
+ notice.classList.add('enter')
+},6000)
+notice.onanimationend=()=>notice.classList.remove('enter')
 </script></html>
