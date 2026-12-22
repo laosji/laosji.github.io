@@ -246,14 +246,10 @@ aside p{color:#50645d;margin:6px 0 14px}
  20%,68%{opacity:1;transform:translateY(14px)}
  100%{opacity:0;transform:translateY(-110%)}
 }
-.metrics{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:6px 0 8px;font-size:14px;color:#405d54}
-.metrics strong{display:inline;font:700 23px/1.2 system-ui;font-variant-numeric:tabular-nums;color:#183b32}
-.metrics span{white-space:nowrap}
-#stats{display:inline-flex;align-items:baseline;gap:5px}
-#stats:before{content:"";width:1px;height:16px;background:#ccdad3;margin-right:13px;align-self:center}
-#stats strong{color:#007956}
-#stats:has(.unit[hidden]) strong{font-size:14px}
-@media(max-width:600px){.metrics{font-size:13px;gap:5px 10px}.metrics strong{font-size:20px}#stats:before{margin-right:5px}}
+#stats{display:flex;align-items:baseline;gap:6px;margin:6px 0 9px;color:#38554b;font-size:15px}
+#stats strong{display:inline;color:#007956;font:750 24px/1.2 system-ui;font-variant-numeric:tabular-nums}
+#stats:has(.unit[hidden]) strong{font:14px system-ui;color:#61736d}
+#resultCount strong{display:inline;font:inherit}
 #targetCount{font-size:13px;color:#346754;margin:8px 0 0}
 </style>
 <header>
@@ -262,10 +258,8 @@ aside p{color:#50645d;margin:6px 0 14px}
 
 </header>
 <div id="wechat" popover><button aria-label="关闭二维码" popovertarget="wechat" popovertargetaction="hide">×</button><strong>微信公众号</strong><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><small>微信扫码或长按保存后识别</small></div>
-<section><div><h1>港美股券商与银行“羊毛”</h1><div class="metrics">
-<span id="resultCount" aria-live="polite"><span>收录</span> <strong>28</strong> 家机构</span>
-<span id="stats" title="全站手动展开详情、成功复制邀请码和点击查看活动的总次数，包含重复操作">累计互动 <strong>加载中…</strong> <span class="unit" hidden>次</span></span>
-</div><p>特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
+<section><div><h1>港美股券商与银行“羊毛”</h1><span id="stats" title="全站手动展开详情、成功复制邀请码和点击查看活动的总次数，包含重复操作"><span class="unit" hidden>已有</span> <strong>统计加载中…</strong> <span class="unit" hidden>人次参与薅羊毛</span></span>
+<p><span id="resultCount" aria-live="polite"><span>收录</span> <strong>28</strong> 家机构</span> · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
 <div id="activity" aria-hidden="true"></div>
 <nav><button class=active>全部 28</button><button>券商 16</button><button>银行 12</button><select aria-label="地区"><option value="">全部地区</option><option>美国</option><option>澳门</option><option>香港</option><option>中国大陆</option><option>欧盟</option><option>英国</option><option>新加坡</option><option>全球</option></select></nav>
 <main>
@@ -558,7 +552,7 @@ async function syncStats(row,action){
   if(Number.isSafeInteger(total)&&total>latestTotal){
    latestTotal=total
    stats.querySelector('strong').textContent=total.toLocaleString('en-US')
-   stats.querySelector('.unit').hidden=false
+   stats.querySelectorAll('.unit').forEach(el=>el.hidden=false)
    showTargetCount()
   }
  }catch{
