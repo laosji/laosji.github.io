@@ -238,13 +238,9 @@ aside img{width:136px;height:auto}
 aside p{color:#50645d;margin:6px 0 14px}
 @media(max-width:600px){header{gap:5px}header .home{font-size:20px;gap:5px}.home img{width:32px;height:32px}header button,header .tg{padding:8px;font-size:13px}aside{flex-direction:column;text-align:center;gap:10px}}
 .pick em{font-style:normal;font-weight:650;color:#096349}
-#activity{display:flex;align-items:center;gap:10px;background:#eaf5ed;border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:14px}
-#activity span{font-size:12px;background:#fff;color:#32614a;border-radius:7px;padding:3px 7px;flex:none}
-#activity a{background:none;border:0;border-radius:0;padding:0;color:#164934;line-height:1.6}
-#activity a:hover{text-decoration:underline}
-#activity button{margin-left:auto;flex:none;background:none;border:0;padding:5px;color:#315b4a}
-@media(max-width:600px){#activity{gap:6px;padding:7px 8px;min-height:62px}#activity a,#activity button{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){#activity .enter{animation:arrive .45s ease-out}}
+#activity{position:fixed;pointer-events:none;user-select:none;right:3vw;top:0;z-index:3;opacity:0;max-width:94vw;border-radius:24px;background:#e1f7eaf5;color:#16583e;padding:9px 15px;font-size:13px;box-shadow:0 4px 20px #21473010}
+@media(prefers-reduced-motion:no-preference){#activity.float{animation:rise 4.8s linear both}}
+@keyframes rise{0%{opacity:0;transform:translateY(32vh)}18%{opacity:.94}66%{opacity:.94}100%{opacity:0;transform:translateY(-100%)}}
 @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 #demoCount:not([hidden]){display:flex;align-items:center;gap:6px;margin:4px 0 9px;font-size:14px;color:#38554b}
 #demoCount span{font-size:12px;color:#416253;background:#e3efe7;padding:2px 7px;border-radius:6px}
@@ -257,9 +253,7 @@ aside p{color:#50645d;margin:6px 0 14px}
 </header>
 <div id="wechat" popover><button aria-label="关闭二维码" popovertarget="wechat" popovertargetaction="hide">×</button><strong>微信公众号</strong><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><small>微信扫码或长按保存后识别</small></div>
 <section><div><h1>港美股券商与银行“羊毛”</h1><div id="demoCount" hidden><span>模拟数据</span>已有 <output aria-live="off"></output> 人薅了羊毛</div><p>28 家机构 · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
-<div id="activity" role="group" aria-label="模拟领取动态">
-<span>示例</span><a href="#ant-bank">3 分钟前，***** 薅了澳门蚂蚁银行羊毛</a>
-<button type="button">暂停</button></div>
+<div id="activity" aria-hidden="true"></div>
 <nav><button class=active>全部 28</button><button>券商 16</button><button>银行 12</button><select aria-label="地区"><option value="">全部地区</option><option>美国</option><option>澳门</option><option>香港</option><option>中国大陆</option><option>欧盟</option><option>英国</option><option>新加坡</option><option>全球</option></select></nav>
 <main>
 <h2>★ 特别推荐</h2>
@@ -523,8 +517,6 @@ for(const row of rows)row.querySelector('.share').onclick=()=>{
  modal.showModal()
 }
 const ticker=document.querySelector('#activity')
-const notice=ticker.querySelector('a'),toggle=ticker.querySelector('button')
-const examples=[['ant-bank',3],['beta',5],['gigamoney',8],['tiger',12],['ibkr',16]]
 // Illustrative data only. No referral conversions are tracked.
 const demo=document.querySelector('#demoCount')
 const count=demo.querySelector('output')
@@ -538,21 +530,23 @@ function renderDemo(){
 renderDemo()
 demo.hidden=false
 count.onanimationend=()=>count.classList.remove('enter')
-let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
-function updateToggle(){toggle.textContent=paused?'播放':'暂停'}
-updateToggle()
-toggle.onclick=()=>{paused=!paused;updateToggle()}
-notice.onclick=()=>{if(location.hash===notice.hash)locate()}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let index=0
+function floatOffer(){
+ if(reduced.matches||document.hidden||modal.open||document.querySelector('#wechat').offsetWidth)return
+ const offers=rows.filter(row=>row.classList.contains('pick')&&!row.hidden)
+ if(!offers.length)return
+ const row=offers[index++%offers.length]
+ ticker.textContent='✦ '+row.querySelector('strong').textContent+' · '+row.querySelector('b').textContent
+ ticker.classList.add('float')
+}
+ticker.onanimationend=()=>ticker.classList.remove('float')
+setTimeout(floatOffer,1600)
 setInterval(()=>{
- if(paused||document.hidden||notice.matches(':hover')||notice===document.activeElement||modal.open)return
+ if(document.hidden||reduced.matches)return
  total++
  renderDemo()
- count.classList.add("enter")
- index=(index+1)%examples.length
- const [id,minutes]=examples[index]
- notice.href='#'+id
- notice.textContent=minutes+' 分钟前，***** 薅了'+document.getElementById(id).querySelector('strong').textContent+'羊毛'
- notice.classList.add('enter')
-},6000)
-notice.onanimationend=()=>notice.classList.remove('enter')
+ count.classList.add('enter')
+ floatOffer()
+},9000)
 </script></html>
