@@ -241,18 +241,13 @@ aside p{color:#50645d;margin:6px 0 14px}
 #activity{position:fixed;pointer-events:none;user-select:none;right:3vw;top:0;z-index:3;opacity:0;max-width:94vw;border-radius:24px;background:#e1f7eaf5;color:#16583e;padding:9px 15px;font-size:13px;box-shadow:0 4px 20px #21473010}
 @media(prefers-reduced-motion:no-preference){#activity.float{animation:rise 4.8s linear both}}
 @keyframes rise{0%{opacity:0;transform:translateY(32vh)}18%{opacity:.94}66%{opacity:.94}100%{opacity:0;transform:translateY(-100%)}}
-@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-#demoCount:not([hidden]){display:flex;align-items:center;gap:6px;margin:4px 0 9px;font-size:14px;color:#38554b}
-#demoCount span{font-size:12px;color:#416253;background:#e3efe7;padding:2px 7px;border-radius:6px}
-#demoCount output{color:#007956;font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:no-preference){#demoCount output.enter{animation:arrive .4s ease-out}}
 </style>
 <header>
 <a class="home" href="https://www.laosji.net/" aria-label="返回 laosji 博客"><img src="laosji.jpeg" width="40" height="40" alt="">laosji</a>
 <button popovertarget="wechat">公众号</button><a class="tg" href="https://t.me/+LD_hF5Oy8jJhYjM9" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.2 18.7 21q-.3 1.4-1.7.6l-8-6 9-9-11.5 7.6-5.1-1.7q-1.6-.7.3-1.5l19-8.6q1.4-.6 1.2.8"/></svg>加入交流群</a>
 </header>
 <div id="wechat" popover><button aria-label="关闭二维码" popovertarget="wechat" popovertargetaction="hide">×</button><strong>微信公众号</strong><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><small>微信扫码或长按保存后识别</small></div>
-<section><div><h1>港美股券商与银行“羊毛”</h1><div id="demoCount" hidden><span>模拟数据</span>已有 <output aria-live="off"></output> 人薅了羊毛</div><p>28 家机构 · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
+<section><div><h1>港美股券商与银行“羊毛”</h1><p><span id="resultCount" aria-live="polite">收录 28 家机构</span> · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
 <div id="activity" aria-hidden="true"></div>
 <nav><button class=active>全部 28</button><button>券商 16</button><button>银行 12</button><select aria-label="地区"><option value="">全部地区</option><option>美国</option><option>澳门</option><option>香港</option><option>中国大陆</option><option>欧盟</option><option>英国</option><option>新加坡</option><option>全球</option></select></nav>
 <main>
@@ -477,7 +472,9 @@ const search=document.querySelector('input'),region=document.querySelector('sele
 let type=''
 function filter(){
  for(const row of rows)row.hidden=!(row.dataset.type.includes(type)&&row.dataset.region.includes(region.value)&&(row.textContent+(row.id==='beta'?'贝塔证券':'')+(row.id==='gigamoney'?'giga money':'')).toLowerCase().includes(search.value.trim().toLowerCase()))
- document.querySelector('#empty').hidden=rows.some(r=>!r.hidden)
+ const visible=rows.filter(r=>!r.hidden).length
+ document.querySelector('#empty').hidden=visible>0
+ document.querySelector('#resultCount').textContent=(visible===rows.length?'收录 ':'匹配 ')+visible+' 家机构'
 }
 function selectType(btn){
  tabs.forEach(t=>t.classList.toggle('active',t===btn))
@@ -517,19 +514,6 @@ for(const row of rows)row.querySelector('.share').onclick=()=>{
  modal.showModal()
 }
 const ticker=document.querySelector('#activity')
-// Illustrative data only. No referral conversions are tracked.
-const demo=document.querySelector('#demoCount')
-const count=demo.querySelector('output')
-const demoKey='referral.demo.v1'
-let total=10001+Math.floor(Math.random()*9000)
-try{const saved=Number(localStorage.getItem(demoKey));if(Number.isSafeInteger(saved)&&saved>10000)total=saved}catch{}
-function renderDemo(){
- count.value=total.toLocaleString('en-US')
- try{localStorage.setItem(demoKey,String(total))}catch{}
-}
-renderDemo()
-demo.hidden=false
-count.onanimationend=()=>count.classList.remove('enter')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let index=0
 function floatOffer(){
@@ -542,11 +526,5 @@ function floatOffer(){
 }
 ticker.onanimationend=()=>ticker.classList.remove('float')
 setTimeout(floatOffer,1600)
-setInterval(()=>{
- if(document.hidden||reduced.matches)return
- total++
- renderDemo()
- count.classList.add('enter')
- floatOffer()
-},9000)
+setInterval(floatOffer,9000)
 </script></html>
