@@ -1,0 +1,15 @@
+name = "laosji-referral-clicks"
+main = "index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "laosji-referral-clicks"
+database_id = "919c7211-073f-457f-9bd8-d6159e5e804a"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "84261222"
+simple = { limit = 15, period = 60 }

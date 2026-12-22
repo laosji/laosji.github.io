@@ -238,16 +238,23 @@ aside img{width:136px;height:auto}
 aside p{color:#50645d;margin:6px 0 14px}
 @media(max-width:600px){header{gap:5px}header .home{font-size:20px;gap:5px}.home img{width:32px;height:32px}header button,header .tg{padding:8px;font-size:13px}aside{flex-direction:column;text-align:center;gap:10px}}
 .pick em{font-style:normal;font-weight:650;color:#096349}
-#activity{position:fixed;pointer-events:none;user-select:none;right:3vw;top:0;z-index:3;opacity:0;max-width:94vw;border-radius:24px;background:#e1f7eaf5;color:#16583e;padding:9px 15px;font-size:13px;box-shadow:0 4px 20px #21473010}
-@media(prefers-reduced-motion:no-preference){#activity.float{animation:rise 4.8s linear both}}
-@keyframes rise{0%{opacity:0;transform:translateY(32vh)}18%{opacity:.94}66%{opacity:.94}100%{opacity:0;transform:translateY(-100%)}}
+#activity{position:fixed;pointer-events:none;user-select:none;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0px);z-index:3;opacity:0;width:max-content;max-width:calc(100vw - 32px);border-radius:22px;background:#e1f7eafa;color:#16583e;padding:10px 16px;font-size:14px;line-height:1.5;text-align:center;box-shadow:0 4px 20px #21473016}
+@media(max-width:600px){#activity{font-size:13px;padding:8px 12px}}
+@media(prefers-reduced-motion:no-preference){#activity.float{animation:rise 4s ease-in-out both}}
+@keyframes rise{
+ 0%{opacity:0;transform:translateY(78px)}
+ 20%,68%{opacity:1;transform:translateY(14px)}
+ 100%{opacity:0;transform:translateY(-110%)}
+}
+#stats{margin-bottom:6px;color:#426156;font-size:14px}
+#stats strong{display:inline;color:#007956;font-size:20px;font-variant-numeric:tabular-nums}
 </style>
 <header>
 <a class="home" href="https://www.laosji.net/" aria-label="返回 laosji 博客"><img src="laosji.jpeg" width="40" height="40" alt="">laosji</a>
 <button popovertarget="wechat">公众号</button><a class="tg" href="https://t.me/+LD_hF5Oy8jJhYjM9" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.2 18.7 21q-.3 1.4-1.7.6l-8-6 9-9-11.5 7.6-5.1-1.7q-1.6-.7.3-1.5l19-8.6q1.4-.6 1.2.8"/></svg>加入交流群</a>
 </header>
 <div id="wechat" popover><button aria-label="关闭二维码" popovertarget="wechat" popovertargetaction="hide">×</button><strong>微信公众号</strong><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><small>微信扫码或长按保存后识别</small></div>
-<section><div><h1>港美股券商与银行“羊毛”</h1><p><span id="resultCount" aria-live="polite">收录 28 家机构</span> · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
+<section><div><h1>港美股券商与银行“羊毛”</h1><div id="stats" hidden title="手动展开详情、复制邀请码和点击查看活动的累计次数">累计优惠互动 <strong></strong> 次</div><p><span id="resultCount" aria-live="polite">收录 28 家机构</span> · 特别推荐更新于 2026-12-22 · 活动以官网为准</p></div><input type=search placeholder="搜索机构、奖励或邀请码" aria-label="搜索优惠"></section>
 <div id="activity" aria-hidden="true"></div>
 <nav><button class=active>全部 28</button><button>券商 16</button><button>银行 12</button><select aria-label="地区"><option value="">全部地区</option><option>美国</option><option>澳门</option><option>香港</option><option>中国大陆</option><option>欧盟</option><option>英国</option><option>新加坡</option><option>全球</option></select></nav>
 <main>
@@ -463,7 +470,7 @@ aside p{color:#50645d;margin:6px 0 14px}
 </main>
 <p hidden id="empty">没有匹配的优惠，请调整筛选条件。</p>
 <aside><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><div><strong>关注 laosji</strong><p>微信扫码关注公众号，获取开户攻略和优惠更新。</p><a class="tg" href="https://t.me/+LD_hF5Oy8jJhYjM9" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.2 18.7 21q-.3 1.4-1.7.6l-8-6 9-9-11.5 7.6-5.1-1.7q-1.6-.7.3-1.5l19-8.6q1.4-.6 1.2.8"/></svg>加入交流群</a></div></aside>
-<footer>部分链接为邀请链接，本站可能获得推荐奖励。活动尚未重新核实，申请前请确认官方条款。</footer>
+<footer>互动次数按机构和日期汇总手动展开详情、成功复制邀请码及点击查看活动的次数，含重复操作。<br>部分链接为邀请链接，本站可能获得推荐奖励。活动尚未重新核实，申请前请确认官方条款。</footer>
 <dialog aria-label="分享优惠"><div><strong></strong><button aria-label="关闭" onclick="this.closest('dialog').close()">✕</button></div>
 <input readonly aria-label="优惠直达链接" onclick="this.select()"><div><button id="copyLink">复制链接</button><a target="_blank" rel="noopener">分享到 𝕏 ↗</a></div><p></p></dialog>
 <script>
@@ -495,7 +502,7 @@ window.addEventListener('hashchange',locate)
 window.addEventListener('load',locate)
 async function copy(btn,value){
  const old=btn.textContent
- try{await navigator.clipboard.writeText(value);btn.textContent='已复制 ✓'}
+ try{await navigator.clipboard.writeText(value);if(btn.dataset.code)syncStats(btn.closest('article'),'copy');btn.textContent='已复制 ✓'}
  catch{prompt('请手动复制',value);return}
  btn.disabled=true
  setTimeout(()=>{btn.textContent=old;btn.disabled=false},1400)
@@ -513,11 +520,35 @@ for(const row of rows)row.querySelector('.share').onclick=()=>{
  modal.querySelector('p').textContent=x.hidden?'本地预览链接仅限本机使用，上线后可分享到 X。':'打开链接将直接定位到该优惠。'
  modal.showModal()
 }
+const stats=document.querySelector('#stats')
+let latestTotal=-1
+async function syncStats(row,action){
+ if(!['www.laosji.net','laosji.net'].includes(location.hostname))return
+ try{
+  const options=row?{method:'POST',body:row.id+':'+action,keepalive:true}:{}
+  const response=await fetch('https://laosji-referral-clicks.baituodaren.workers.dev/clicks',{...options,credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!response.ok)return
+  const {total}=await response.json()
+  if(Number.isSafeInteger(total)&&total>latestTotal){
+   latestTotal=total
+   stats.querySelector('strong').textContent=total.toLocaleString('en-US')
+   stats.hidden=false
+  }
+ }catch{}
+}
+for(const row of rows){
+ row.querySelector('summary').addEventListener('click',()=>{
+  if(!row.querySelector('details').open)syncStats(row,'open')
+ })
+ row.querySelector('.actions a').addEventListener('click',()=>syncStats(row,'visit'))
+}
+syncStats()
+setInterval(()=>{if(!document.hidden)syncStats()},30000)
 const ticker=document.querySelector('#activity')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let index=0
 function floatOffer(){
- if(reduced.matches||document.hidden||modal.open||document.querySelector('#wechat').offsetWidth)return
+ if(document.activeElement===search||reduced.matches||document.hidden||modal.open||document.querySelector('#wechat').offsetWidth)return
  const offers=rows.filter(row=>row.classList.contains('pick')&&!row.hidden)
  if(!offers.length)return
  const row=offers[index++%offers.length]
