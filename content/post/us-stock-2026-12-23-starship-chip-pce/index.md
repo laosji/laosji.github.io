@@ -3,6 +3,7 @@ title: "星舰双回收成功，芯片股却崩了：英伟达跌4.6%还被降�
 description: "北京时间12月23日凌晨，SpaceX星舰第16次试飞完成人类首次轨道级火箭两级全部回收；但昨夜美股芯片股集体跳水，英伟达跌4.60%并被标普降评级，Anthropic入纳指100第二天再跌7.17%。今晚21:30公布11月PCE。"
 slug: "us-stock-2026-12-23-starship-chip-pce"
 date: 2026-12-23T07:10:24Z
+image: cover.svg
 categories:
     - 港美股
 tags:
