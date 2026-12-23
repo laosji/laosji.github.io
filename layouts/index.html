@@ -53,6 +53,7 @@
 </section>
 {{ end }}
 
+    {{ if eq $pag.PageNumber 1 }}{{ partial "home-offers.html" . }}{{ end }}
     <!-- 简化后的合作伙伴广告展示区部分 -->
     {{ if .Site.Params.categoryCards }}
     <div class="category-cards-wrapper">

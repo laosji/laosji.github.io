@@ -1,0 +1,15 @@
+- id: ant-bank
+  name: 澳门蚂蚁银行
+  reward: 58 港元英伟达抵扣卡
+  condition: 身处澳门的新客，财富净存入满 3,000 港元，1 月 4 日截止
+  end: "2027-01-05T00:00:00+08:00"
+- id: beta
+  name: 贝塔国际证券
+  reward: 最高 3,400 港元卡券
+  condition: 入金和转仓分别达标可叠加，12 月 31 日截止
+  end: "2027-01-01T00:00:00+08:00"
+- id: gigamoney
+  name: 腾达证券 GigaMoney
+  reward: 最高 4 股 ANT.US
+  condition: 最高档净入资 30 万港元并留存 90 天，12 月 31 日截止
+  end: "2027-01-01T00:00:00+08:00"

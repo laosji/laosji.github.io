@@ -1,0 +1,42 @@
+<section class="home-offers" aria-label="开户优惠推荐">
+  <div class="offer-heading">
+    <h2 class="home-heading">开户优惠</h2>
+    <a href="/referral/">全部优惠 →</a>
+  </div>
+  <div class="offer-list">
+    {{ range .Site.Data.homeoffers }}
+      <a class="offer-item" href="/referral/#{{ .id }}" data-end="{{ .end }}">
+        <img width="40" height="40" src="/referral/icons/{{ .id }}.jpg" alt="">
+        <strong>{{ .name }}</strong><span>{{ .reward }}</span><small>{{ .condition }}</small>
+      </a>
+    {{ end }}
+  </div>
+  <small>推广 · 通过邀请链接申请，本站可能获得奖励。活动以机构条款为准。</small>
+</section>
+<style>
+.home-offers .offer-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.home-offers .home-heading{margin:0}
+.home-offers .offer-heading a{font-size:14px;color:var(--color-accent)}
+.offer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px}
+.home-offers .offer-item{display:grid;grid-template-columns:34px 1fr;align-content:start;align-items:center;column-gap:9px;padding:14px;background:var(--card-background);border-radius:14px;box-shadow:var(--shadow-l1);color:var(--card-text-color-main)}
+.home-offers [hidden]{display:none}
+.offer-item:hover,.offer-item:focus-visible{outline:2px solid var(--color-accent)}
+.offer-item img{border-radius:9px;width:34px;height:34px}
+.offer-item span,.offer-item small{grid-column:1/-1}
+.offer-item strong,.offer-item span,.home-offers small{display:block;line-height:1.5}
+.offer-item strong{font-size:14px}
+.offer-item span{color:var(--color-accent);font-size:16px;font-weight:700;margin-top:12px}
+.home-offers small{font-size:12px;color:var(--card-text-color-secondary);margin-top:8px}
+</style>
+<script>
+{
+ const block=document.querySelector('.home-offers')
+ const update=()=>{
+   const cards=[...block.querySelectorAll('[data-end]')]
+   for(const card of cards)card.hidden=Date.now()>=Date.parse(card.dataset.end)
+   block.hidden=cards.every(card=>card.hidden)
+ }
+ update()
+ setInterval(update,60000)
+}
+</script>
