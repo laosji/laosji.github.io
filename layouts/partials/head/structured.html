@@ -1,0 +1,22 @@
+{{- $page := .page -}}
+{{- $home := $page.Site.Home.Permalink -}}
+{{- $site := dict "@type" "WebSite" "@id" (print $home "#website") "url" $home "name" "老实谈记" "alternateName" "laosji" "inLanguage" "zh-CN" -}}
+{{- $author := dict "@type" "Person" "name" "laosji" "url" $home "sameAs" (slice "https://x.com/laosji188937") -}}
+{{- $nodes := slice -}}
+{{- if and $page.IsHome (eq .url $home) -}}
+  {{- $nodes = slice (merge $site (dict "description" .description "author" $author)) -}}
+{{- else if and $page.IsPage (eq $page.Section "post") -}}
+  {{- $post := dict "@type" "BlogPosting" "headline" $page.Title "description" .description "url" .url "mainEntityOfPage" .url "inLanguage" "zh-CN" "author" $author "isPartOf" $site -}}
+  {{- with .image }}{{ $post = merge $post (dict "image" .) }}{{ end -}}
+  {{- if not $page.Date.IsZero }}{{ $post = merge $post (dict "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+  {{- if not $page.Lastmod.IsZero }}{{ $post = merge $post (dict "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "首页" "item" $home) -}}
+  {{- with index ($page.GetTerms "categories") 0 -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add 1 (len $crumbs)) "name" $page.Title "item" .url) -}}
+  {{- $nodes = slice $post (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+{{- if $nodes }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $nodes | jsonify | safeJS }}</script>
+{{- end -}}

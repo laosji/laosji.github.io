@@ -22,7 +22,15 @@
     {{- .Scratch.Set "hasWidget" (or $HasWidgetNotTOC (and $TOCEnabled $hasTOC)) -}}
 {{ end }}
 {{ define "main" }}
-    {{ partial "article/article.html" . }}
+    {{ $article := partial "article/article.html" . }}
+    {{ if eq .Section "post" }}
+        {{/* Promote only the single-post heading. Keep list and related titles at h2. */}}
+        {{ $article = replaceRE `(?s)<h1( [^>]*)?>(.*?)</h1>` `<h2$1>$2</h2>` $article }}
+        {{ replaceRE `(?s)<h2 class="article-title">(.*?)</h2>` `<h1 class="article-title">$1</h1>` $article 1 | safeHTML }}
+        {{ partial "article/components/share-x.html" . }}
+    {{ else }}
+        {{ $article }}
+    {{ end }}
     {{ if .Params.links }}
         {{ partial "article/components/links" . }}
     {{ end }}
