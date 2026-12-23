@@ -24,8 +24,35 @@
 {{ end }}
 {{- $cover := partialCached "helper/image" (dict "Context" . "Type" "opengraph") .RelPermalink "opengraph" -}}
 {{- $image := "" -}}
-{{- if $cover.exists }}{{ $image = absURL $cover.permalink }}{{ end -}}
+{{- if $cover.exists -}}
+  {{- if hasPrefix $cover.permalink "/" -}}
+    {{- $image = printf "%s%s" (strings.TrimSuffix "/" .Site.BaseURL) $cover.permalink -}}
+  {{- else -}}
+    {{- $image = $cover.permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- if and .IsPage .Params.image (in .Permalink "%23") -}}
+  {{- with .Resources.GetMatch .Params.image -}}
+    {{- $image = printf "%s%s" $.Permalink .Name -}}
+  {{- end -}}
+{{- end -}}
 {{- $social := $image | default (absURL "referral/laosji.jpeg") -}}
+{{/* The in-page asset remains unchanged. Use a raster card for SVG and large local covers. */}}
+{{- with .Resources.GetMatch "share.jpg" -}}
+  {{- $social = .Permalink -}}
+{{- else -}}
+  {{- with .Params.image -}}
+    {{- if and (not (hasPrefix . "http")) (findRE "(?i)\\.(png|jpe?g|webp)$" .) -}}
+      {{- with $.Resources.GetMatch . -}}
+        {{- if or (gt .Width 1600) (eq .MediaType.SubType "webp") -}}
+          {{- $scaled := .Fit "1600x1600 jpg q88" -}}
+          {{- $social = $scaled.Permalink -}}
+          {{- if in $.Permalink "%23" }}{{ $social = printf "%s%s" $.Permalink (path.Base $scaled.RelPermalink) }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $url }}">

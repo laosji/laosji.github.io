@@ -535,7 +535,7 @@ for(const row of rows)row.querySelector('.share').onclick=()=>{
  modal.querySelector('strong').textContent='分享 · '+name
  link.value=location.origin+location.pathname+'#'+row.id
  const x=modal.querySelector('a')
- x.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(name+' 开户优惠｜查看申请条件')+'&url='+encodeURIComponent(link.value)
+ x.href='https://x.com/intent/post?text='+encodeURIComponent(name+' 开户优惠｜查看申请条件')+'&url='+encodeURIComponent(link.value)
  x.hidden=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)
  modal.querySelector('p').textContent=x.hidden?'本地预览链接仅限本机使用，上线后可分享到 X。':'打开链接将直接定位到该优惠。'
  modal.showModal()
