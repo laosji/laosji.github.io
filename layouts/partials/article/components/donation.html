@@ -8,11 +8,15 @@
 
   <div class="donation-qrs">
     <figure class="donation-qr">
-      <img src="{{ "img/reward-wechat.png" | relURL }}" alt="微信收款码" loading="lazy" width="180" height="179" />
+      <a class="qr-frame qr-wechat" href="{{ "img/reward-wechat.png" | relURL }}" target="_blank" rel="noopener">
+        <img src="{{ "img/reward-wechat.png" | relURL }}" alt="微信收款码" loading="lazy" width="180" height="179" />
+      </a>
       <figcaption><span class="dot dot-wechat"></span>微信</figcaption>
     </figure>
     <figure class="donation-qr">
-      <img src="{{ "img/reward-alipay.png" | relURL }}" alt="支付宝收款码" loading="lazy" width="180" height="196" />
+      <a class="qr-frame qr-alipay" href="{{ "img/reward-alipay.png" | relURL }}" target="_blank" rel="noopener">
+        <img src="{{ "img/reward-alipay.png" | relURL }}" alt="支付宝收款码" loading="lazy" width="180" height="196" />
+      </a>
       <figcaption><span class="dot dot-alipay"></span>支付宝</figcaption>
     </figure>
   </div>
@@ -50,23 +54,31 @@
   margin: 0.4rem 0 1.5rem;
 }
 .donation-qrs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px));
   justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 1.5rem;
 }
-.donation-qr {
-  margin: 0;
-  flex: 0 1 180px;
-}
-.donation-qr img {
-  width: 100%;
-  max-width: 180px;
-  height: auto;
-  border-radius: 10px;
+.donation-qr { margin: 0; }
+.donation-qr .qr-frame {
+  position: relative;
   display: block;
-  background: #fff;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
 }
+/* Center each code within its original poster, preserving the quiet zone. */
+.donation-qr .qr-frame img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+.donation-qr .qr-wechat img { width: 192%; clip-path: inset(0 0 20%); transform: translate(-50%, -55.3%); }
+.donation-qr .qr-alipay img { width: 173%; transform: translate(-50%, -56.6%); }
 .donation-qr figcaption {
   display: flex;
   align-items: center;
@@ -120,7 +132,6 @@
 }
 @media (max-width: 420px) {
   .donation-qrs { gap: 0.75rem; }
-  .donation-qr { flex-basis: 140px; }
 }
 </style>
 <script>
