@@ -11,15 +11,20 @@
     if(!ref)return 'direct'
     if(/(^|\.)laosji\.net$/.test(ref))return 'internal'
     if(/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(ref))return 'x'
+    if(/(^|\.)(chatgpt\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|chat\.deepseek\.com)$/.test(ref))return 'ai'
     if(/(^|\.)google\.[a-z.]+$/.test(ref))return 'google'
     if(/(^|\.)bing\.com$/.test(ref))return 'bing'
     if(/(^|\.)baidu\.com$/.test(ref))return 'baidu'
     if(/(^|\.)(t\.me|telegram\.org)$/.test(ref))return 'telegram'
     if(/(^|\.)weixin\.qq\.com$/.test(ref))return 'wechat'
-    if(/(^|\.)(chatgpt\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|chat\.deepseek\.com)$/.test(ref))return 'ai'
     return 'other'
   }
-  const source=channel()
+  let source=channel()
+  // Carry only the entry channel across internal links in this tab.
+  try {
+    if(source==='internal')source=sessionStorage.getItem('blog.entry')||source
+    else sessionStorage.setItem('blog.entry',source)
+  } catch {}
   function send(action,offer=''){
     return fetch(endpoint,{method:'POST',body:JSON.stringify([page,source,action,offer]),
       credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>null)
