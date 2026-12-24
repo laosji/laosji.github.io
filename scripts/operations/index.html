@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老实谈记 · 运营中心</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1180px,94%);background:#f4f6f5;color:#17302a;font:14px/1.55 system-ui;font-variant-numeric:tabular-nums;padding:30px 0}
+header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-1px}h2{font-size:17px;margin-bottom:12px}
+small,p,label{color:#5e726b;font-size:13px}button,select,input{border:1px solid #cedbd6;border-radius:9px;background:white;color:inherit;padding:9px 12px;font:inherit;max-width:100%}button,select,summary{cursor:pointer}button{background:#155543;color:white;border-color:transparent}button:disabled{opacity:.6}
+.logo{font:bold italic 23px system-ui;color:#fa3434;background:#111;border-radius:11px;padding:2px 13px}
+.grid,#cards{display:grid;gap:14px;margin:18px 0;grid-template-columns:1.4fr 1fr}
+#cards{grid-template-columns:repeat(4,1fr)}
+article,details{background:white;border:1px solid #dee7e2;border-radius:16px;padding:20px;min-width:0}
+#cards article:first-child{background:#103f36;color:white}#cards article:first-child small{color:#cbe1da}
+strong{display:block;font-size:30px;margin:3px 0}#cards article:first-child strong{color:#bcf69b}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:right;padding:11px 8px;white-space:nowrap;border-bottom:1px solid #ecf0ee}
+td:first-child,th:first-child{text-align:left;white-space:normal;min-width:122px;overflow-wrap:anywhere}th{color:#60756d;font-weight:500;background:#f6f8f7}
+a{color:#136451;text-decoration:none}a:hover{text-decoration:underline}
+#trend{height:190px;display:flex;align-items:end;gap:4px;padding-top:22px}
+.bar{flex:1;text-align:center;font-size:11px;min-width:0;color:#48685d;position:relative}
+.bar i{display:block;background:#49a681;border-radius:5px 5px 0 0;margin:auto;width:76%;max-width:42px;min-height:2px}
+.bar:last-child i{background:#154c40}.bar b{position:absolute;left:50%;transform:translateX(-50%);top:-20px}
+#status{margin-top:12px}.empty{padding:24px 0;text-align:center;color:#75847c}
+#ledger{margin-top:16px}summary{font-weight:650}form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:16px}label{display:grid;gap:4px}input{width:145px}
+footer{padding:18px 2px;color:#61766b;font-size:12px}
+@media(max-width:770px){.grid{grid-template-columns:1fr}#cards{grid-template-columns:repeat(2,1fr)}article{padding:14px}nav{margin-top:8px}body{padding-top:15px}#cards,.grid{gap:8px}}
+</style>
+<header><div class="line"><span class="logo">L</span><h1>运营中心</h1><small>www.laosji.net · 本机</small></div>
+<nav><select id="days" aria-label="统计时间"><option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option></select>
+<select id="source" aria-label="访问来源"><option value="">全部来源</option></select><button id="refresh">刷新数据</button></nav></header>
+<p id="status" role="status">正在读取 Cloudflare D1…</p>
+<div id="cards"></div>
+<div class="grid"><article><h2>浏览趋势</h2><div id="trend"></div><p id="range"></p></article>
+<article><h2>流量来源</h2><div class="scroll" id="sources"></div></article></div>
+<article><h2>开户优惠表现</h2><div class="scroll" id="offers"></div>
+<p>曝光按单次页面内卡片可见面积达到一半计。点击率为首页点击 ÷ 曝光。直达和活动点击含其他入口。</p></article>
+<div class="grid"><article><h2>文章排行</h2><div class="scroll" id="posts" style="max-height:410px"></div></article>
+<article><h2>开户与佣金</h2><p>仅汇总下方手动登记的渠道结算，按日期筛选，覆盖全部来源。</p><div id="income" class="scroll"></div>
+<details id="ledger"><summary>录入结算记录</summary>
+<form id="entry"><label>日期<input type="date" required name="day"></label><label>合作方<input name="partner" maxlength="40" required></label>
+<label>有效开户<input type="number" name="accounts" min="0" step="1" required></label>
+<label>实际佣金<input type="number" step="0.01" name="amount" required></label>
+<select name="currency" aria-label="结算币种"><option>HKD</option><option>USD</option><option>CNY</option><option>SGD</option><option>GBP</option></select>
+<button>保存</button></form><small>只存在此浏览器的本地存储。清除站点数据会删除记录。</small></details>
+</article></div>
+<footer>北京时间 · 统计从 2026 年 12 月 24 日接入。无记录日期用横线表示。浏览量包含站内跳转，非独立访客。X 分享仅代表打开发布窗口。每 5 分钟刷新，数据库结果缓存 60 秒。</footer>
+<script>
+const $=id=>document.getElementById(id)
+const labels={direct:'直接或未知',internal:'站内未归因',google:'Google',bing:'Bing',baidu:'百度',x:'X',wechat:'微信',telegram:'Telegram',ai:'AI 引用来源',other:'其他'}
+for(const [id,title] of Object.entries(labels))$('source').add(new Option(title,id))
+let data,records=JSON.parse(localStorage.getItem('settlements')||'[]')
+const fmt=n=>n.toLocaleString('zh-CN')
+const sum=(rows,key)=>rows.reduce((n,r)=>n+(r.action===key?r.n:0),0)
+function group(rows,key){
+ const map=new Map()
+ for(const row of rows){if(!map.has(row[key]))map.set(row[key],[]);map.get(row[key]).push(row)}
+ return [...map.entries()]
+}
+function el(tag,text){const t=document.createElement(tag);if(text!==undefined)t.textContent=text;return t}
+function table(id,head,rows,message='本期没有记录'){
+ const t=el('table'),h=t.createTHead().insertRow()
+ for(const v of head)h.append(el('th',v))
+ const b=t.createTBody()
+ for(const row of rows){
+  const tr=b.insertRow()
+  for(const val of row)tr.insertCell().append(val instanceof Node?val:typeof val==='number'?fmt(val):String(val))
+ }
+ $(id).replaceChildren(t)
+ if(!rows.length){const p=el('p',message);p.className='empty';$(id).append(p)}
+}
+function draw(){
+ if(!data)return
+ const len=+$('days').value,end=data.now.slice(0,10),offset=i=>new Date(Date.parse(end)-86400000*i).toISOString().slice(0,10)
+ const start=offset(len-1),within=r=>r.day>=start&&r.day<=end
+ const all=data.rows.filter(within),rows=all.filter(r=>!$('source').value||r.source===$('source').value)
+ const count=k=>sum(rows,k)
+ $('cards').replaceChildren()
+ for(const [label,n,info] of [
+ ['页面浏览量',count('view'),'其中优惠页 '+fmt(sum(rows.filter(r=>r.page==='/referral/'),'view'))+' 次'],
+ ['首页推荐点击',count('home_click'),'推荐曝光 '+fmt(count('impression'))+' 次'],
+ ['查看活动',count('visit'),'复制邀请码 '+fmt(count('copy'))+' 次'],
+ ['打开 X 分享',count('share'),'复制分享文案 '+fmt(count('share_copy'))+' 次']]){
+  const card=el('article');card.append(el('small',label),el('strong',fmt(n)),el('small',info));$('cards').append(card)
+ }
+ $('range').textContent=start+' 至 '+end+' · 今天尚未结束'
+ const trend=$('trend');trend.replaceChildren()
+ const series=Array.from({length:len},(_,i)=>{const day=offset(len-i-1);return [day,sum(rows.filter(r=>r.day===day),'view')]})
+ const max=Math.max(1,...series.map(d=>d[1]))
+ for(const [i,[day,n]] of series.entries()){
+  const div=el('div');div.className='bar';div.title=day+' · '+fmt(n)+' 次'
+  const bar=el('i');bar.style.height=(138*n/max)+'px'
+  if(n===0)bar.style.background='#cbdad3'
+  if(len<=7)div.append(el('b',n?fmt(n):'—'))
+  div.append(bar,el('span',len<=7?day.slice(5):i%5===0?day.slice(-2):' '));trend.append(div)
+ }
+ table('sources',['来源','浏览','优惠浏览','活动点击'],group(rows,'source').map(([k,v])=>[labels[k],sum(v,'view'),sum(v.filter(r=>r.page==='/referral/'),'view'),sum(v,'visit')]).sort((a,b)=>b[1]-a[1]))
+ table('offers',['机构','首页曝光','首页点击','点击率','直达','手动展开','复制码','活动点击'],group(rows.filter(r=>r.offer),'offer').map(([k,v])=>{
+  const i=sum(v,'impression'),c=sum(v,'home_click')
+  return [v[0].name||k,i,c,i?(100*c/i).toFixed(1)+'%':'—',...['landing','open','copy','visit'].map(a=>sum(v,a))]
+ }).sort((a,b)=>b[7]-a[7]||b[2]-a[2]))
+ table('posts',['文章','浏览','X 分享','复制文案'],group(rows.filter(r=>r.page.startsWith('/p/')),'page').map(([k,v])=>{
+  const a=el('a',v[0].title||k.slice(3,-1));a.href='https://www.laosji.net'+encodeURI(k).replaceAll('#','%23');a.target='_blank';a.rel='noopener'
+  return [a,sum(v,'view'),sum(v,'share'),sum(v,'share_copy')]
+ }).sort((a,b)=>b[1]-a[1]))
+ const current=records.filter(within)
+ const totals=group(current,'currency').map(([k,v])=>k+' '+v.reduce((s,r)=>s+Number(r.amount),0).toFixed(2))
+ table('income',['日期','合作方','开户','佣金',''],current.map(r=>{
+  const btn=el('button','撤销')
+  btn.onclick=()=>{if(confirm('删除这条本地结算记录？'))save(records.filter(item=>item!==r))}
+  return [r.day,r.partner,r.accounts,r.currency+' '+r.amount,btn]
+ }),'尚未录入结算数据')
+ if(current.length)$('income').prepend(el('h3','开户 '+current.reduce((s,r)=>s+Number(r.accounts),0)+' · '+totals.join(' / ')))
+}
+function save(next){localStorage.setItem('settlements',JSON.stringify(next));records=next;draw()}
+$('entry').onsubmit=e=>{e.preventDefault();save([...records,Object.fromEntries(new FormData(e.target))]);e.target.reset();e.target.elements.day.value=data.now.slice(0,10)}
+async function refresh(){
+ if($('refresh').disabled)return
+ $('refresh').disabled=true
+ try{
+  const r=await fetch('/report',{headers:{'X-Dashboard':'1'}})
+  if(!r.ok)throw Error()
+  data=await r.json()
+  if(!$('entry').elements.day.value)$('entry').elements.day.value=data.now.slice(0,10)
+  draw()
+  $('status').textContent='上次同步 '+data.now+(data.rows.length?'':' · 暂无上报数据')
+ }catch{$('status').textContent='同步失败，请检查网络和 Wrangler 登录。'+(data?'保留上次读数 '+data.now:'')}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=refresh
+$('days').onchange=$('source').onchange=draw
+refresh()
+setInterval(()=>{if(!document.hidden)refresh()},300000)
+</script></html>
