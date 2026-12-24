@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://www.laosji.net/referral/">
 <meta name="description" content="比较港美股券商与银行开户优惠，查看入金门槛、奖励条件、邀请码和活动截止日期。">
+<script defer src="/js/site-metrics.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="港美股券商与银行开户优惠及邀请码｜laosji">
 <meta property="og:description" content="比较港美股券商与银行开户优惠，查看入金门槛、奖励条件、邀请码和活动截止日期。">
@@ -489,7 +490,7 @@ aside p{color:#50645d;margin:6px 0 14px}
 <p>先按地区筛选，再到机构官网核对居住地、税务居民身份和证件要求。标注「地区待确认」的活动暂缺适用地区资料。</p></details>
 </div>
 <aside><img src="wechat.jpg" width="172" height="172" alt="laosji 微信公众号二维码"><div><strong>关注 laosji</strong><p>微信扫码关注公众号，获取开户攻略和优惠更新。</p><a class="tg" href="https://t.me/+LD_hF5Oy8jJhYjM9" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.2 18.7 21q-.3 1.4-1.7.6l-8-6 9-9-11.5 7.6-5.1-1.7q-1.6-.7.3-1.5l19-8.6q1.4-.6 1.2.8"/></svg>加入交流群</a></div></aside>
-<footer>互动次数按机构和日期汇总手动展开详情、成功复制邀请码及点击查看活动的次数，含重复操作。<br>部分链接为邀请链接，本站可能获得推荐奖励。活动尚未重新核实，申请前请确认官方条款。</footer>
+<footer>本站按日汇总页面浏览、来源类别、分享操作及推荐位曝光和点击，不保存个人标识。互动次数按机构和日期汇总手动展开详情、成功复制邀请码及点击查看活动的次数，含重复操作。<br>部分链接为邀请链接，本站可能获得推荐奖励。活动尚未重新核实，申请前请确认官方条款。</footer>
 <dialog aria-label="分享优惠"><div><strong></strong><button aria-label="关闭" onclick="this.closest('dialog').close()">✕</button></div>
 <input readonly aria-label="优惠直达链接" onclick="this.select()"><div><button id="copyLink">复制链接</button><a target="_blank" rel="noopener">分享到 𝕏 ↗</a></div><p></p></dialog>
 <script>
@@ -535,7 +536,8 @@ for(const row of rows)row.querySelector('.share').onclick=()=>{
  modal.querySelector('strong').textContent='分享 · '+name
  link.value=location.origin+location.pathname+'#'+row.id
  const x=modal.querySelector('a')
- x.href='https://x.com/intent/post?text='+encodeURIComponent(name+' 开户优惠｜查看申请条件')+'&url='+encodeURIComponent(link.value)
+ x.dataset.offer=row.id
+ x.href='https://x.com/intent/post?text='+encodeURIComponent(name+' 开户优惠｜查看申请条件')+'&url='+encodeURIComponent(location.origin+location.pathname+'?utm_source=x#'+row.id)
  x.hidden=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)
  modal.querySelector('p').textContent=x.hidden?'本地预览链接仅限本机使用，上线后可分享到 X。':'打开链接将直接定位到该优惠。'
  modal.showModal()
@@ -560,7 +562,7 @@ async function syncStats(row,action){
  }
  try{
   const options=row?{method:'POST',body:row.id+':'+action,keepalive:true}:{}
-  const response=await fetch('https://laosji-referral-clicks.baituodaren.workers.dev/clicks',{...options,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
+  const response=row && window.reportBlogEvent ? await window.reportBlogEvent(action,row.id) : await fetch('https://laosji-referral-clicks.baituodaren.workers.dev/clicks',{...options,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
   if(!response.ok)throw Error()
   const {total}=await response.json()
   if(Number.isSafeInteger(total)&&total>latestTotal){

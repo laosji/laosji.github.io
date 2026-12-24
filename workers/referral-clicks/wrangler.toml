@@ -13,3 +13,8 @@ database_id = "919c7211-073f-457f-9bd8-d6159e5e804a"
 name = "LIMIT"
 namespace_id = "84261222"
 simple = { limit = 15, period = 60 }
+
+[[ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "84261224"
+simple = { limit = 90, period = 60 }
