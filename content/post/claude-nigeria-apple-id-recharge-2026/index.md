@@ -18,7 +18,7 @@ hidden: false
 comments: true
 draft: false
 featured: false
-wechatlink: "https://mp.weixin.qq.com/s/utJgTgQ40o56V-B7ZPwIlA"
+wechatlink: "https://mp.weixin.qq.com/s/jzSyhr4FVYQQYI0hZ10DTg"
 ---
 
 今天看到一个比较火的 **Claude 省钱版充值攻略**。
