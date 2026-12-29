@@ -2,13 +2,34 @@
   <h2 class="widget-title section-title">热门优惠</h2>
 
   <div class="coupons-list">
-    {{ $couponPages := where .Context.Site.RegularPages "Section" "coupons" }}
-
-    {{ if gt (len $couponPages) 0 }}
-      {{ range first 4 (sort $couponPages "Date" "desc") }}
-      {{ $override := index .Site.Params.sidebar.couponOverrides .File.ContentBaseName }}
+    {{ range .Context.Site.Data.homeoffers }}
+    <a href="/referral/#{{ .id }}" class="coupon-card" rel="sponsored"{{ with .end }} data-end="{{ . }}"{{ end }}>
+      <div class="coupon-card-inner">
+        <div class="coupon-thumb" aria-hidden="true">
+          <img src="/referral/icons/{{ .id }}.jpg" alt="" loading="lazy">
+        </div>
+        <div class="coupon-info">
+          <div class="coupon-name">{{ .name }}</div>
+          <div class="coupon-amount">{{ .reward }}</div>
+          <div class="app-desc">{{ .condition }}</div>
+        </div>
+        <span class="coupon-arrow" aria-hidden="true">›</span>
+      </div>
+    </a>
+    {{ end }}
+    <script>
+    {
+      const timedOffers = document.currentScript.parentElement.querySelectorAll('[data-end]')
+      function removeExpired(){
+        for(const card of timedOffers) if(Date.now() >= Date.parse(card.dataset.end)) card.remove()
+      }
+      removeExpired()
+      setInterval(removeExpired,60000)
+    }
+    </script>
+    {{ range $override := .Context.Site.Params.sidebar.couponOverrides }}
       {{ if $override.partner }}
-      {{ range where .Site.Params.categoryCards "name" $override.partner }}
+      {{ range where $.Context.Site.Params.categoryCards "name" $override.partner }}
       <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="coupon-card">
         <div class="coupon-card-inner">
           <div class="coupon-thumb" data-initial="{{ substr .name 0 1 }}" aria-hidden="true">
@@ -22,50 +43,7 @@
         </div>
       </a>
       {{ end }}
-      {{ else if $override }}
-      {{ with $override }}
-      <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="coupon-card">
-        <div class="coupon-card-inner">
-          <div class="coupon-thumb" aria-hidden="true">贝</div>
-          <div class="coupon-info">
-            <div class="coupon-name">{{ .title }}</div>
-            <div class="coupon-amount">{{ .welcome }}</div>
-            <div class="coupon-name" style="margin-top:10px">邀请好友礼</div>
-            <div class="app-desc">{{ .details }}</div>
-            <div class="coupon-amount">{{ .amount }}</div>
-          </div>
-          <span aria-hidden="true" class="coupon-arrow">›</span>
-        </div>
-      </a>
       {{ end }}
-      {{ else }}
-      <a href="{{ .Params.link | default .Permalink }}" target="_blank" rel="noopener noreferrer" class="coupon-card">
-        <div class="coupon-card-inner">
-          <div class="coupon-thumb" data-initial="{{ substr .Title 0 1 }}">
-            {{ if .Params.thumbnail }}
-              {{ if hasPrefix .Params.thumbnail "http" }}
-                <img src="{{ .Params.thumbnail }}" alt="" onerror="this.parentElement.textContent=this.parentElement.dataset.initial" />
-              {{ else }}
-                <img src="{{ .RelPermalink }}{{ .Params.thumbnail }}" alt="" onerror="this.parentElement.textContent=this.parentElement.dataset.initial" />
-              {{ end }}
-            {{ else }}
-              {{ $initial := substr .Title 0 1 }}
-              <span class="thumb-text">{{ $initial }}</span>
-            {{ end }}
-          </div>
-          <div class="coupon-info">
-            <div class="coupon-name">{{ .Title }}</div>
-            {{ if .Params.amount }}<div class="coupon-amount">{{ .Params.amount }}</div>{{ end }}
-          </div>
-          <span aria-hidden="true" class="coupon-arrow">›</span>
-        </div>
-      </a>
-      {{ end }}
-      {{ end }}
-    {{ else }}
-      <div class="empty-state">
-        <p>暂无优惠活动</p>
-      </div>
     {{ end }}
 
     <a href="/referral/" class="view-more-btn">查看全部福利 →</a>
