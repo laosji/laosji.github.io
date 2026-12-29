@@ -1,3 +1,8 @@
+- id: za-bank
+  name: 众安银行 ZA Bank
+  reward: 价值 2,000 港元迎新奖赏
+  condition: 在港用邀请码开户，有机会获 30 美元指定美股兑换券。投资涉及风险。
+  end: ""
 - id: ant-bank
   name: 澳门蚂蚁银行
   reward: 58 港元英伟达抵扣卡
