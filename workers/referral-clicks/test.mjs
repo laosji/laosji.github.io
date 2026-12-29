@@ -25,9 +25,9 @@ assert.equal((await (await call('beta:copy','/clicks')).json()).total,4)
 assert.equal((await call('["/","direct","copy","beta"]')).status,400)
 assert.equal((await call('test','/event','https://example.org')).status,403)
 assert.equal(db.prepare('select sum(n) n from metrics').get().n,10)
-console.log('All event and legacy counter checks passed')
 for(const action of ['article_impression','article_click']){
  assert.equal((await call(JSON.stringify(['/p/嘉信/','google',action,'schwab']))).status,204)
  assert.equal((await call(JSON.stringify(['/','direct',action,'schwab']))).status,400)
 }
 assert.equal((await (await call(null,'/clicks')).json()).total,4)
+console.log('All event and legacy counter checks passed')

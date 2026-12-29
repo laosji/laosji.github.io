@@ -1,0 +1,13 @@
+<a class="coupon-card" href="{{ .href }}" {{ if .external }}target="_blank" rel="noopener noreferrer"{{ else }}rel="sponsored"{{ end }}{{ with .end }} data-end="{{ . }}"{{ end }}>
+  <div class="coupon-card-inner">
+    <div class="coupon-thumb" data-initial="{{ substr .name 0 1 }}" aria-hidden="true">
+      <img src="{{ .icon }}" alt="" loading="lazy" onerror="this.parentElement.textContent=this.parentElement.dataset.initial">
+    </div>
+    <div class="coupon-info">
+      <div class="coupon-name">{{ .name }}</div>
+      <div class="coupon-amount">{{ .reward }}</div>
+      {{ with .condition }}<div class="app-desc">{{ . }}</div>{{ end }}
+    </div>
+    <span class="coupon-arrow" aria-hidden="true">›</span>
+  </div>
+</a>

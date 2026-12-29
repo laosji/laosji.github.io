@@ -36,7 +36,7 @@
                         {{ $color1 := substr $hash 0 6 }}
                         {{ $color2 := substr $hash 6 6 }}
                         {{ $firstChar := substr .Title 0 1 }}
-                        <div class="gradient-placeholder" data-color1="#{{ $color1 }}" data-color2="#{{ $color2 }}">
+                        <div class="gradient-placeholder" style="background:linear-gradient(135deg, #{{ $color1 }}, #{{ $color2 }})">
                             <span class="first-char">{{ $firstChar }}</span>
                         </div>
                     {{ end }}
@@ -97,19 +97,6 @@
     {{- partial "pagination.html" . -}}
     {{- partial "footer/footer" . -}}
 
-    <!-- Custom Script for Gradient Placeholders -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const gradients = document.querySelectorAll('.gradient-placeholder');
-            gradients.forEach(function(el) {
-                const c1 = el.getAttribute('data-color1');
-                const c2 = el.getAttribute('data-color2');
-                if (c1 && c2) {
-                    el.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
-                }
-            });
-        });
-    </script>
 {{ end }}
 
 {{ define "right-sidebar" }}

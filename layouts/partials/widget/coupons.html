@@ -1,51 +1,21 @@
 <section class="widget archives coupons-widget">
   <h2 class="widget-title section-title">热门优惠</h2>
-
   <div class="coupons-list">
-    {{ range .Context.Site.Data.homeoffers }}
-    <a href="/referral/#{{ .id }}" class="coupon-card" rel="sponsored"{{ with .end }} data-end="{{ . }}"{{ end }}>
-      <div class="coupon-card-inner">
-        <div class="coupon-thumb" aria-hidden="true">
-          <img src="/referral/icons/{{ .id }}.jpg" alt="" loading="lazy">
-        </div>
-        <div class="coupon-info">
-          <div class="coupon-name">{{ .name }}</div>
-          <div class="coupon-amount">{{ .reward }}</div>
-          <div class="app-desc">{{ .condition }}</div>
-        </div>
-        <span class="coupon-arrow" aria-hidden="true">›</span>
-      </div>
-    </a>
+    {{ $site := .Context.Site }}
+    {{ range $site.Data.homeoffers }}
+      {{ partial "widget/coupon-card.html" (dict
+          "href" (printf "/referral/#%s" .id)
+          "icon" (printf "/referral/icons/%s.jpg" .id)
+          "name" .name "reward" .reward "condition" .condition "end" .end) }}
     {{ end }}
-    <script>
-    {
-      const timedOffers = document.currentScript.parentElement.querySelectorAll('[data-end]')
-      function removeExpired(){
-        for(const card of timedOffers) if(Date.now() >= Date.parse(card.dataset.end)) card.remove()
-      }
-      removeExpired()
-      setInterval(removeExpired,60000)
-    }
-    </script>
-    {{ range $override := .Context.Site.Params.sidebar.couponOverrides }}
-      {{ if $override.partner }}
-      {{ range where $.Context.Site.Params.categoryCards "name" $override.partner }}
-      <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="coupon-card">
-        <div class="coupon-card-inner">
-          <div class="coupon-thumb" data-initial="{{ substr .name 0 1 }}" aria-hidden="true">
-            <img src="{{ .favicon }}" alt="" loading="lazy" onerror="this.parentElement.textContent=this.parentElement.dataset.initial">
-          </div>
-          <div class="coupon-info">
-            <div class="coupon-name">{{ $override.title }}</div>
-            <div class="coupon-amount">{{ $override.amount }}</div>
-          </div>
-          <span class="coupon-arrow" aria-hidden="true">›</span>
-        </div>
-      </a>
-      {{ end }}
+    {{ range $partner := $site.Params.sidebar.partners }}
+      {{ range where $site.Params.categoryCards "name" $partner.partner }}
+        {{ partial "widget/coupon-card.html" (dict
+            "href" .link "icon" .favicon "external" true
+            "name" $partner.title "reward" $partner.amount) }}
       {{ end }}
     {{ end }}
-
     <a href="/referral/" class="view-more-btn">查看全部福利 →</a>
   </div>
 </section>
+<script type="module" src="/js/offer-expiry.js"></script>

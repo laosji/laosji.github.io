@@ -15,3 +15,6 @@ Thumbs.db
 # Environment
 .env
 .env.*
+
+# Local Cloudflare development state
+.wrangler/

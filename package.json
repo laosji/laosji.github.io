@@ -2,13 +2,8 @@
   "name": "laosji.github.io",
   "version": "1.0.0",
   "description": "laosji's blog",
-  "main": "index.js",
-  "dependencies": {
-    "@tailwindcss/line-clamp": "^0.4.4",
-    "tinacms": "^2.2.8"
-  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node workers/referral-clicks/test.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,5 +17,7 @@
   "bugs": {
     "url": "https://github.com/laosji/laosji.github.io/issues"
   },
-  "homepage": "https://github.com/laosji/laosji.github.io#readme"
+  "homepage": "https://github.com/laosji/laosji.github.io#readme",
+  "private": true,
+  "type": "module"
 }
