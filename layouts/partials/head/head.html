@@ -80,5 +80,5 @@
 {{ template "_internal/google_analytics.html" . }}
 {{ partial "head/custom.html" . }}
 
-{{ if and (ne .Kind "404") (ne .Layout "search") }}<script defer src="/js/site-metrics.js"></script>
+{{ if and (ne .Kind "404") (ne .Layout "search") }}<script async src="/js/site-metrics.js?v=2"></script>
 {{ end }}

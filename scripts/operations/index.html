@@ -92,13 +92,17 @@ function draw(){
   div.append(bar,el('span',len<=7?day.slice(5):i%5===0?day.slice(-2):' '));trend.append(div)
  }
  table('sources',['来源','浏览','优惠浏览','活动点击'],group(rows,'source').map(([k,v])=>[labels[k],sum(v,'view'),sum(v.filter(r=>r.page==='/referral/'),'view'),sum(v,'visit')]).sort((a,b)=>b[1]-a[1]))
- table('offers',['机构','首页曝光','首页点击','点击率','直达','手动展开','复制码','活动点击'],group(rows.filter(r=>r.offer),'offer').map(([k,v])=>{
+ function articleStats(v){
+  const i=sum(v,'article_impression'),c=sum(v,'article_click')
+  return [i,c,i?(100*c/i).toFixed(1)+'%':'—']
+ }
+ table('offers',['机构','首页曝光','首页点击','点击率','直达','手动展开','复制码','活动点击','文章曝光','文章点击','文章点击率'],group(rows.filter(r=>r.offer),'offer').map(([k,v])=>{
   const i=sum(v,'impression'),c=sum(v,'home_click')
-  return [v[0].name||k,i,c,i?(100*c/i).toFixed(1)+'%':'—',...['landing','open','copy','visit'].map(a=>sum(v,a))]
+  return [v[0].name||k,i,c,i?(100*c/i).toFixed(1)+'%':'—',...['landing','open','copy','visit'].map(a=>sum(v,a)),...articleStats(v)]
  }).sort((a,b)=>b[7]-a[7]||b[2]-a[2]))
- table('posts',['文章','浏览','X 分享','复制文案'],group(rows.filter(r=>r.page.startsWith('/p/')),'page').map(([k,v])=>{
+ table('posts',['文章','浏览','推荐曝光','推荐点击','点击率','X 分享','复制文案'],group(rows.filter(r=>r.page.startsWith('/p/')),'page').map(([k,v])=>{
   const a=el('a',v[0].title||k.slice(3,-1));a.href='https://www.laosji.net'+encodeURI(k).replaceAll('#','%23');a.target='_blank';a.rel='noopener'
-  return [a,sum(v,'view'),sum(v,'share'),sum(v,'share_copy')]
+  return [a,sum(v,'view'),...articleStats(v),sum(v,'share'),sum(v,'share_copy')]
  }).sort((a,b)=>b[1]-a[1]))
  const current=records.filter(within)
  const totals=group(current,'currency').map(([k,v])=>k+' '+v.reduce((s,r)=>s+Number(r.amount),0).toFixed(2))

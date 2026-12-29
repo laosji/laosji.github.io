@@ -1,0 +1,23 @@
+{{- $title := .Title -}}
+{{- if not (findRE "清退|诈骗|封户|冻结|对公|企业账户|居留|风险提示" $title) -}}
+{{- range slice
+    (slice "富达基金|Fidelity" "fidelity" "富达")
+    (slice "嘉信理财|Charles Schwab" "schwab" "嘉信理财")
+    (slice "盈透|IBKR" "ibkr" "盈透证券")
+    (slice "香港汇丰|汇丰香港|HSBC HK|汇丰银行One" "hsbc" "香港汇丰")
+    (slice "中银香港|BOCHK" "bochk" "中银香港")
+    (slice "众安银行|ZA ?Bank" "za-bank" "众安银行")
+    (slice "iFAST ?(GB|Global Bank)|英国.*ifast|ifast.*英国" "ifast-gb" "英国 iFAST")
+    (slice "Revolut" "revolut" "Revolut")
+-}}
+{{- if findRE (printf "(?i)%s" (index . 0)) $title }}
+<a class="article-offer" href="/referral/#{{ index . 1 }}" rel="sponsored"
+   style="display:flex;align-items:center;gap:14px;padding:18px;margin:1rem 0;border-radius:var(--card-border-radius);background:var(--card-background);color:var(--card-text-color-main);box-shadow:var(--shadow-l1)">
+  <img loading="lazy" width="42" height="42" style="border-radius:10px" src="/referral/icons/{{ index . 1 }}.jpg" alt="">
+  <span style="flex:1;line-height:1.6"><strong style="font-size:16px">{{ index . 2 }}开户优惠</strong><small style="display:block;font-size:13px;color:var(--card-text-color-secondary)">推广 · 查看参与条件与申请方式</small></span>
+  <span aria-hidden="true" style="font-size:22px">→</span>
+</a>
+{{- break -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}

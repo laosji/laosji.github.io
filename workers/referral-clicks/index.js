@@ -36,6 +36,7 @@ export default {
         const valid=(action==='view'&&!offer) ||
           (['share','share_copy'].includes(action)&&(!offer||page==='/referral/')) ||
           (['impression','home_click'].includes(action)&&page==='/'&&offer) ||
+          (['article_impression','article_click'].includes(action)&&page.startsWith('/p/')&&offer) ||
           ((actions.has(action)||action==='landing')&&page==='/referral/'&&offer)
         if (!valid) return fail(400)
       }
