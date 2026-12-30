@@ -68,6 +68,6 @@ Q4交付为预期、非实际：Visible Alpha口径约47.96万辆，另一口径
 
 IonQ因将加入标普中盘400指数（2027年1月4日生效），12月29日盘前涨4.8%（路透）。Coinbase圣诞节被盗事件链上估计约8,600万美元，公司未确认最终损失，股价周一收跌3.58%。
 
-封面图：纽约证券交易所交易大厅示意图，来源 MoneyWeek 图片库（https://cdn.mos.cms.futurecdn.net/KbaX3FLGqg54dhNQzPj9WT.jpg ，源页面 https://moneyweek.com/author/david-stevenson/page/3 ），为资料图，非当日现场照片。
+<small style="display:block;font-size:0.8em;line-height:1.6;color:var(--card-text-color-secondary)">封面图为纽约证券交易所交易大厅资料图，非当日现场照片。来源：<a href="https://moneyweek.com/author/david-stevenson/page/3">MoneyWeek 图片库</a> · <a href="https://cdn.mos.cms.futurecdn.net/KbaX3FLGqg54dhNQzPj9WT.jpg">查看原图</a></small>
 
 以上是公开资讯整理，不是投资建议。
