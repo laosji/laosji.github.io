@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#073f36"/>
+  <circle cx="655" cy="250" r="217" fill="#105346"/>
+  <g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#fff6df">
+    <text x="74" y="139" font-size="26" letter-spacing="4" fill="#f5cf86">澳门 · 蚂蚁银行</text>
+    <text x="70" y="239" font-size="65" font-weight="700">双旦新客礼</text>
+    <text x="74" y="311" font-size="29">净存入满 3,000 港元</text>
+    <text x="74" y="379" font-size="23" fill="#f5cf86">2026.12.21 — 2027.01.04</text>
+    <g transform="rotate(-8 594 250)">
+      <rect x="446" y="161" width="294" height="205" rx="22" fill="#bf3937"/>
+      <rect x="434" y="145" width="294" height="205" rx="22" fill="#ffedc9"/>
+      <g fill="#93322c" text-anchor="middle">
+        <text x="581" y="199" font-size="24">限时加送</text>
+        <text x="581" y="272" font-size="64" font-weight="700">HKD 58</text>
+        <text x="581" y="315" font-size="23">英伟达财富抵扣卡</text>
+      </g>
+    </g>
+    <path fill="#f5cf86" d="M486 59l8 32 28 8-28 8-8 32-8-32-28-8 28-8zM679 368l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/>
+  </g>
+</svg>
